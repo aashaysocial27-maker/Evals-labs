@@ -18,21 +18,31 @@ alarm.
     concept_header(9),
     md("## Setup"),
     code(SETUP),
-    code('''from evallab import checks, monitor'''),
+    code('''# Load the course helpers: checks and monitoring tools.
+#   Why: quality must be watched every day after launch.
+from evallab import checks, monitor'''),
     md(f"""
 ## Part A · What customers tell you {concept_tag(29)}
 
 Explicit feedback (thumbs, comments) and implicit (rephrasing within 60 s):
 """),
-    code('''display(pd.DataFrame(monitor.feedback_volume()))
+    code('''# Show how much feedback customers give.
+#   Why: only a few rate replies, so ratings alone mislead.
+display(pd.DataFrame(monitor.feedback_volume()))
+# Print the correction for who chooses to give feedback.
+#   Why: unhappy customers rate more often.
 print(monitor.feedback_correction())
+# Print how often customers rephrase their question.
+#   Why: rephrasing is a quiet sign the first reply failed.
 print(monitor.rephrase_signal())'''),
     md("""
 Unhappy customers give feedback more often (6 % vs 2.5 %), so 2.4 % thumbs-down means about **1 %** unhappy once each
 vote is weighted by 1 ÷ P(giving feedback). Rephrasing is a useful pointer (precision 0.62, recall 0.48) to which
 traces to judge, not a score. The loop that matters:
 """),
-    code('''print(monitor.triage())'''),
+    code('''# Print how incoming problems are sorted and routed.
+#   Why: the worst problems must reach someone fast.
+print(monitor.triage())'''),
     md(f"""
 500 thumbs-downs read a week; about half are real failures; the new ones become golden cases (Lab 1), so CI (Lab 5)
 tests them on every change.
@@ -44,30 +54,64 @@ measures the shift: under 0.1 stable, 0.1 to 0.25 watch, above 0.25 major.
 
 **✏️ Exercise 1 · PSI.** `psi(expected, actual)` = Σ (actual − expected) × ln(actual ÷ expected), rounded to 3.
 """),
-    code('''import math
+    code('''# Load the maths tools.
+#   Why: for logarithms.
+import math
 
+# Define the population stability index: how much the mix of questions has shifted.
+#   Why: a big shift means the test set no longer matches reality.
 def psi(expected, actual):
+    # Add up (actual - expected) times the log of their ratio for each kind.
+    #   Why: grows as the mix moves away from normal.
     return round(sum((actual[k] - expected[k]) * math.log(actual[k] / expected[k]) for k in expected), 3)
 
+# Check your function.
+#   Why: the result below depends on it.
 psi = checks.check_psi(psi)
+# Print the shift on 3 December compared with normal.
+#   Why: a surge in disputes that day.
 print("3 Dec vs normal:", psi(monitor.NORMAL, monitor.DEC_3))
+# Work out the full breakdown.
+#   Why: which kinds shifted.
 r = monitor.psi(monitor.NORMAL, monitor.DEC_3)
+# Show it.
+#   Why: see the drivers.
 display(pd.DataFrame(r["rows"]))
+# Print the band and two related measures.
+#   Why: how worried to be.
 print(r["band"], monitor.kl_js(monitor.DEC_3, monitor.NORMAL))''',
-         '''import math
+         '''# Load the maths tools.
+#   Why: for logarithms.
+import math
 
+# Define the population stability index: how much the mix of questions has shifted.
+#   Why: a big shift means the test set no longer matches reality.
 def psi(expected, actual):
+    # Your turn: work out the population stability index.
+    #   Why: a big shift means the test set no longer matches reality.
     raise NotImplementedError   # ✏️ Σ (a − e) × ln(a / e), rounded to 3
 
+# Check your function.
+#   Why: the result below depends on it.
 psi = checks.check_psi(psi)
+# Print the shift on 3 December compared with normal.
+#   Why: a surge in disputes that day.
 print("3 Dec vs normal:", psi(monitor.NORMAL, monitor.DEC_3))
+# Work out the full breakdown.
+#   Why: which kinds shifted.
 r = monitor.psi(monitor.NORMAL, monitor.DEC_3)
+# Show it.
+#   Why: see the drivers.
 display(pd.DataFrame(r["rows"]))
+# Print the band and two related measures.
+#   Why: how worried to be.
 print(r["band"], monitor.kl_js(monitor.DEC_3, monitor.NORMAL))'''),
     md("""
 PSI **0.39**, almost all of it from disputes (0.35). Is the test set still a fair picture of traffic?
 """),
-    code('''display(pd.DataFrame(monitor.golden_mismatch()))'''),
+    code('''# Show where live questions don't match the test set.
+#   Why: add these to the test set so it stays relevant.
+display(pd.DataFrame(monitor.golden_mismatch()))'''),
     md("""
 The golden set over-samples disputes on purpose (Lab 1), so the surge is covered; the new autopay-retry questions
 aren't. ExampleBank adds 40 of them. Page someone only when drift meets weak coverage.
@@ -78,10 +122,20 @@ Same prompt, same data, a weekly **canary**: 50 fixed cases × 2 runs. Two stori
 the model behind an alias (a sudden drop to 93); and a slow slide of 1 point from week 30 that no single week
 reveals.
 """),
-    code('''r = monitor.canary_weeks()
+    code('''# Simulate a year of weekly quality, with different kinds of change.
+#   Why: sudden drops and slow slides need different alarms.
+r = monitor.canary_weeks()
+# Show each kind of drift.
+#   Why: see what each looks like.
 display(pd.DataFrame(monitor.drift_table()))
+# Make a table of weekly values.
+#   Why: compare them side by side.
 weeks = pd.DataFrame({k: v["series"] for k, v in r.items()}, index=range(1, 53))
+# Add a CUSUM line for the slow slide.
+#   Why: CUSUM adds up small changes, so it spots slow slides.
 weeks["CUSUM (slow slide)"] = monitor.cusum(r["slow slide from week 30"]["series"])["path"]
+# Show selected weeks.
+#   Why: see when each alarm would fire.
 display(weeks.loc[[1, 10, 20, 29, 30, 32, 34, 36, 37, 38, 46, 47, 48, 49]].T)'''),
     md("""
 **Shewhart** limits (mean − 3 sd = 94.6) catch the sudden drop in week 48 at once but never see the slow slide.

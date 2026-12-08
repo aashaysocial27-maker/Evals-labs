@@ -18,7 +18,11 @@ what it takes to keep 14 million spans a day.
     concept_header(6),
     md("## Setup"),
     code(SETUP),
-    code('''from IPython.display import HTML, display
+    code('''# Load tools to show web content and tables in the notebook.
+#   Why: a trace is easiest to read as a picture.
+from IPython.display import HTML, display
+# Load the course helpers: checks and tracing tools.
+#   Why: traces record every step of every reply, so problems can be found later.
 from evallab import checks, trace'''),
     md(f"""
 ## Part A · One request, one story {concept_tag(13)}
@@ -26,8 +30,14 @@ from evallab import checks, trace'''),
 Every step is a **span**: a name, a start and an end, a parent, and attributes. Linked by one trace ID, they read as
 one story.
 """),
-    code('''spans = trace.asha_trace()
+    code('''# Get the trace of Asha's reply: one span per step.
+#   Why: see exactly what happened and when.
+spans = trace.asha_trace()
+# Draw it as a waterfall.
+#   Why: long bars show where customers wait.
 display(HTML(trace.waterfall_html(spans)))
+# Show the time and cost of each step.
+#   Why: find the slowest and costliest steps.
 display(pd.DataFrame(trace.breakdown(spans)))'''),
     md("""
 9.1 s: **6.2 s** in two model calls, **2.1 s** in tools (including the date-format error and its retry, in red), 0.8 s
@@ -36,7 +46,11 @@ know exactly which bundle wrote it.
 
 At ExampleBank's scale:
 """),
-    code('''print(trace.span_volume())
+    code('''# Print how many spans a day the service produces.
+#   Why: tracing everything is expensive to store.
+print(trace.span_volume())
+# Print what tail sampling keeps.
+#   Why: keep every slow or failed trace, and only a sample of good ones.
 print(trace.tail_sampling())'''),
     md("""
 14 M spans a day is 28 GB raw. **Tail sampling** decides after a trace ends: keep every error, every slow trace, every
@@ -48,32 +62,60 @@ brings the estimate back to 4.0 s.
 
 OpenTelemetry's **gen_ai** conventions name the attributes every tool expects: operation, model, token counts.
 """),
-    code('''display(pd.DataFrame(trace.gen_ai_attributes()))
+    code('''# Show the standard attributes for AI calls (OpenTelemetry).
+#   Why: standard names let any tool read your traces.
+display(pd.DataFrame(trace.gen_ai_attributes()))
+# Print one span as JSON.
+#   Why: see what's actually stored.
 print(trace.otel_json(spans)[4])'''),
     md("""
 21,000 input tokens (16,800 from the cache) and 800 output for the reply: Lab 7 prices exactly these. In code, with
 the real OpenTelemetry API:
 """),
-    code('''print(trace.OTEL_CODE)'''),
+    code('''# Print example tracing code.
+#   Why: see how little it takes to add tracing.
+print(trace.OTEL_CODE)'''),
     md("""
 Traces carry detail; **metrics** carry counts over time, and every distinct label combination is a separate series.
 
 **✏️ Exercise 1 · How many series?** `series(labels)`: multiply the number of distinct values of each label (1 if
 there are no labels).
 """),
-    code('''def series(labels):
+    code('''# Define how many separate series a metric creates.
+#   Why: each combination of labels is stored and paid for separately.
+def series(labels):
+    # Start at one.
+    #   Why: we multiply from here.
     n = 1
+    # Go through each label's number of values.
+    #   Why: every label multiplies the total.
     for v in labels.values():
+        # Multiply.
+        #   Why: every combination is its own series.
         n *= v
+    # Return the total.
+    #   Why: the number of series to store.
     return n
 
+# Check your function.
+#   Why: the numbers below depend on it.
 series = checks.check_series(series)
+# Print the count without and with a per-customer label.
+#   Why: a customer label explodes storage costs.
 print(series({"model": 3, "intent": 40, "outcome": 4}), "vs with a user label:",
       f'{series({"model": 3, "intent": 40, "outcome": 4, "user": 1_200_000}):,}')''',
-         '''def series(labels):
+         '''# Define how many separate series a metric creates.
+#   Why: each combination of labels is stored and paid for separately.
+def series(labels):
+    # Your turn: multiply the number of values of each label.
+    #   Why: each combination of labels is stored and paid for separately.
     raise NotImplementedError   # ✏️ the product of the distinct counts
 
+# Check your function.
+#   Why: the numbers below depend on it.
 series = checks.check_series(series)
+# Print the count without and with a per-customer label.
+#   Why: a customer label explodes storage costs.
 print(series({"model": 3, "intent": 40, "outcome": 4}), "vs with a user label:",
       f'{series({"model": 3, "intent": 40, "outcome": 4, "user": 1_200_000}):,}')'''),
     md(f"""
@@ -85,15 +127,27 @@ print(series({"model": 3, "intent": 40, "outcome": 4}), "vs with a user label:",
 datasets. ExampleBank self-hosts Langfuse as the system of record and trials Opik on a 10 % fan-out of the same
 OpenTelemetry traces.
 """),
-    code('''display(pd.DataFrame(trace.PLATFORMS).set_index(""))
+    code('''# Compare tracing platforms.
+#   Why: choose one that fits your needs and budget.
+display(pd.DataFrame(trace.PLATFORMS).set_index(""))
+# Print Langfuse's storage needs.
+#   Why: a cost to plan for.
 print(trace.langfuse_storage())
+# Print how Opik scores replies as they happen.
+#   Why: catch problems in live traffic, not just in tests.
 print(trace.opik_online())'''),
     md("""
 Langfuse keeps 90 days in about 63 GB. Opik's online rule judges 2 % of replies (20,000 a day, $48); a 500-case
 experiment costs $1.20. The code, with each library's public API (check your version's docs):
 """),
-    code('''print(trace.LANGFUSE_CODE)
+    code('''# Print example code for Langfuse.
+#   Why: see a real platform's setup.
+print(trace.LANGFUSE_CODE)
+# Print a blank line.
+#   Why: keeps the two apart.
 print()
+# Print example code for Opik.
+#   Why: compare the two.
 print(trace.OPIK_CODE)'''),
     *playground("🔭 6 · Trace", "See the waterfall, change the sampling, add a label and watch the series count."),
     md("""
