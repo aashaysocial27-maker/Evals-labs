@@ -1,4 +1,4 @@
-# The 33 Evals concepts and the earlier concepts they build on
+# The 44 Evals concepts and the earlier concepts they build on
 
 Generated from `evallab/concepts.py`.
 
@@ -39,6 +39,17 @@ Generated from `evallab/concepts.py`.
 | 29 | User feedback loops | 9 · Monitor | Production | Collect what users tell you (thumbs, comments, actions) and feed it back into evals. |
 | 32 | Data drift | 9 · Monitor | Production | Notice when what users ask about changes, so your tests still match reality. |
 | 33 | Model drift | 9 · Monitor | Production | Notice when the model's behaviour changes even though your prompt and data did not. |
+| 42 | Rule-based checks | 10 · Pick the metric | Metric | Deterministic checks (patterns, schemas, lengths): free, instant and explainable. |
+| 34 | Exact match | 10 · Pick the metric | Metric | Is the output exactly the expected one, after normalising? Ideal for labels and IDs. |
+| 35 | BLEU | 10 · Pick the metric | Metric | How many of the output's short phrases also appear in the reference (precision-minded). |
+| 36 | ROUGE | 10 · Pick the metric | Metric | How much of the reference's words and phrases the output covers (recall-minded). |
+| 38 | Embedding similarity | 10 · Pick the metric | Metric | Cosine between one vector for the output and one for the reference. |
+| 37 | BERTScore | 10 · Pick the metric | Metric | Match each word to its closest word on the other side using word vectors, then average. |
+| 44 | Answer correctness | 10 · Pick the metric | Metric | Does the answer state the reference facts without contradicting them? |
+| 39 | G-Eval | 10 · Pick the metric | Metric | A judge writes evaluation steps for a criterion, follows them, and gives a probability-weighted score. |
+| 40 | LLM juries | 10 · Pick the metric | Metric | Several judges vote; the majority decides and a split vote goes to a person. |
+| 41 | DAG evaluation | 10 · Pick the metric | Metric | A graph of small yes/no questions; the first 'no' sets the score and the reason. |
+| 43 | Safety evals | 10 · Pick the metric | Metric | Attack prompts run on every release, reported as an unsafe rate with its range. |
 
 ## Chains
 
@@ -51,6 +62,7 @@ Generated from `evallab/concepts.py`.
 - **Budget** (16 → 17 → 12): Quality is not enough: it must be affordable and fast.
 - **Experiment** (11 → 30 → 31): From offline scores to proof with real customers.
 - **Production** (29 → 32 → 33): Keeping the eval true as the world changes.
+- **Metric** (42 → 34 → 35 → 36 → 38 → 37 → 44 → 39 → 40 → 41 → 43): From "what could go wrong?" to the cheapest metric that catches it.
 
 ## Bridge from the LLM, RAG, System Design and AI Agents tracks
 
@@ -106,3 +118,15 @@ Generated from `evallab/concepts.py`.
 | 32 · Data drift | [RAG 4 · Embeddings](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/03_embed_and_index.ipynb) (RAG Lab 3) | drift in what people ask can be measured on embeddings, not only on intent labels |
 | 32 · Data drift | [Agents 7 · Intent classification](https://colab.research.google.com/github/aashaysocial27-maker/ai-agents-labs/blob/main/notebooks/01_understand.ipynb) (Agents Lab 1) | the intent classifier's labels give the distribution to compare |
 | 33 · Model drift | [LLM 16 · Model selection](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/01_choose_the_model.ipynb) (LLM Lab 1) | pin a dated model version, as in model selection, so a silent change can be caught |
+| 34 · Exact match | new in this track | |
+| 35 · BLEU | new in this track | |
+| 36 · ROUGE | new in this track | |
+| 37 · BERTScore | [RAG 4 · Embeddings](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/03_embed_and_index.ipynb) (RAG Lab 3) | one vector per word instead of one per text: the matching is what's new |
+| 38 · Embedding similarity | [RAG 4 · Embeddings](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/03_embed_and_index.ipynb) (RAG Lab 3) | the same embeddings that find chunks now compare an answer with its reference |
+| 38 · Embedding similarity | [RAG 5 · Cosine similarity](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/03_embed_and_index.ipynb) (RAG Lab 3) | and the score is the same cosine similarity |
+| 39 · G-Eval | new in this track | |
+| 40 · LLM juries | new in this track | |
+| 41 · DAG evaluation | new in this track | |
+| 42 · Rule-based checks | [LLM 9 · Structured outputs](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/05_model_writes.ipynb) (LLM Lab 5) | a schema check on a structured output is the simplest rule there is |
+| 43 · Safety evals | [LLM 14 · Hallucinations](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/06_check_the_answer.ipynb) (LLM Lab 6) | an unsafe answer is checked like a hallucination: counted on a fixed set, with a range |
+| 44 · Answer correctness | [RAG 14 · Recall@k](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/07_measure.ipynb) (RAG Lab 7) | search can find the evidence (a hit) and the answer still get the fact wrong |

@@ -59,7 +59,8 @@ did the Agents track.
 | 1:45 | **Lab 5**: the outage that looked green | Tick both boxes: 94 % on a broken night |
 | 2:10 | **Lab 8**: peeking | 19 % false winners |
 | 2:35 | **Lab 9**: drift | CUSUM sees the slow slide; Shewhart never does |
-| 3:00 | **Capstone** and questions to take back | |
+| 3:00 | **Lab 10**: pick the metric | Change "5" to "3" in the reply: BLEU stays high, the rules and correctness catch it |
+| 3:15 | **Capstone** and questions to take back | |
 
 ### Two days: engineers, in the notebooks
 

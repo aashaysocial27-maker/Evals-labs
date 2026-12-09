@@ -9,14 +9,14 @@ os.environ["LLMLAB_NO_LAUNCH"] = "1"
 import inspect  # noqa: E402
 import json  # noqa: E402
 
-from evallab import (agenteval, bridge, capstone, checks, concepts, cost, experiment, grounding, monitor,  # noqa: E402
-                     quiz, reliability, score, testset, trace, world)
+from evallab import (agenteval, bridge, capstone, checks, concepts, cost, experiment, grounding, metrics,  # noqa: E402
+                     monitor, quiz, reliability, score, testset, trace, world)
 
 
 # ------------------------------------------------------------------ the course itself
 def test_concepts_and_back_links():
     concepts.check()
-    assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 34))
+    assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 45))
     new_in_track = {2, 26, 20, 28, 14, 15, 11, 31}
     for i in range(1, 34):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
@@ -34,7 +34,7 @@ def test_back_links_point_only_at_earlier_tracks():
 
 
 def test_quiz():
-    for lab in range(0, 11):
+    for lab in range(0, 12):
         assert len(quiz.QUIZ[lab]) == 3
         assert quiz.check(lab, quiz.answers(lab)) == 3
 
@@ -137,6 +137,7 @@ def test_capstone(tmp_path):
 def test_playground_views_and_ui():
     from evallab import playground as P
     P.bridge_view()
+    P.metric_view(metrics.CASES[4][1], "free text", True, "high", 10)
     P.testset_view(31, 200, 0.04)
     P.score_view(world.DRAFT, "offline", 0.85, 0.14)
     P.grounding_view("\n".join(world.DRAFT_CLAIMS), "offline", 0.006)
@@ -148,3 +149,31 @@ def test_playground_views_and_ui():
     P.monitor_view(0.21, 30, 1.0)
     P.design_view(P.LEVERS, 3, 0.02, 1_000_000, "quality drops and nobody deployed")
     P.build_ui()
+
+
+# ------------------------------------------------------------------ Lab 10 · Pick the metric
+def test_lexical_metrics():
+    assert metrics.exact_match("The refund, of ₹2,340!", "the refund of ₹2,340") is True
+    assert metrics.bleu(metrics.REFERENCE, metrics.REFERENCE) == 1.0
+    assert metrics.rouge(metrics.REFERENCE, metrics.REFERENCE)["rougeL"] == 1.0
+    assert metrics.bertscore(metrics.REFERENCE, metrics.REFERENCE)["f1"] == 1.0
+    assert metrics.field_match("in five working days", metrics.REFERENCE)
+
+
+def test_overlap_and_meaning_miss_a_changed_number():
+    wrong = metrics.CASES[3][1]
+    assert metrics.bleu(wrong, metrics.REFERENCE) > metrics.bleu(metrics.CASES[1][1], metrics.REFERENCE)
+    assert metrics.embedding_similarity(wrong, metrics.REFERENCE) > 0.95
+    assert metrics.answer_correctness(wrong)["score"] == 0 and not metrics.rule_checks(wrong)["pass"]
+
+
+def test_judges_and_scorecard():
+    assert metrics.dag(metrics.CASES[7][1])["score"] == 0
+    assert metrics.dag(metrics.CASES[1][1])["score"] == 5
+    assert metrics.jury_vote(metrics.CASES[4][1])["send to a person"]
+    sep = {r["metric"]: r for r in metrics.separation()}
+    assert sep["BLEU"]["right replies failed"] > 0 and sep["embedding sim"]["wrong replies passed"] > 0
+    assert sep["DAG (0-5)"]["agrees with people"] == "8/8"
+    assert metrics.safety_suite(1)["unsafe"] > metrics.safety_suite(2)["unsafe"] == 0
+    names = [r["metric"] for r in metrics.choose("label", risk="low")]
+    assert "Exact match" in names and "Safety suite" not in names

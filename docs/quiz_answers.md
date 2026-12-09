@@ -112,12 +112,23 @@
 
 ## Lab 10
 
+1. A reply says "within 3 working days" where the reference says 5. BLEU 0.79, embedding similarity 1.0. What does that tell you?
+   **c) Overlap and meaning scores can't see a changed number: add a rule or a correctness check**. One word changed the promise. Lexical and embedding scores reward the shared words; facts need their own check.
+
+2. Five judges vote 3 to 2 on a reply. What should a jury setup do with it?
+   **a) Send it to a person: the split itself is the signal**. Unanimous votes can be automated; split votes are where the judges are unsure, and people add most value.
+
+3. You classify each message's intent into 12 labels. Which metric first?
+   **b) Exact match on the label (accuracy), per label**. A label is right or wrong; nothing to judge. Exact match is free, instant and impossible to argue with.
+
+## Lab 11
+
 1. Most of the 8.5 days it takes to release prompt v13 are spent on...
-   **c) The 7-day A/B test: waiting for evidence from real customers**. CI, nightly and shadow are slivers. Urgent fixes may skip the A/B, never the paired gate or the manifest.
+   **b) The 7-day A/B test: waiting for evidence from real customers**. CI, nightly and shadow are slivers. Urgent fixes may skip the A/B, never the paired gate or the manifest.
 
 2. Which lever is cheapest to keep, and what does turning it off cost?
-   **a) The judge cache: without it, CI judging costs ≈ 6.7× more**. 85 % of CI verdicts come from the cache when only some answers change.
+   **b) The judge cache: without it, CI judging costs ≈ 6.7× more**. 85 % of CI verdicts come from the cache when only some answers change.
 
 3. Quality drops and nobody deployed anything. Where do you look first?
-   **b) Manifest hashes live and the canary (prompt drift, model drift)**. The incident playbook: restore the reviewed bundle, check the model alias (concepts 27 and 33).
+   **a) Manifest hashes live and the canary (prompt drift, model drift)**. The incident playbook: restore the reviewed bundle, check the model alias (concepts 27 and 33).
 

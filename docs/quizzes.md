@@ -204,21 +204,41 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 ## Lab 10
 
+1. A reply says "within 3 working days" where the reference says 5. BLEU 0.79, embedding similarity 1.0. What does that tell you?
+   - a) Lower the BLEU pass mark
+   - b) The reply is nearly right, so it can ship
+   - c) Overlap and meaning scores can't see a changed number: add a rule or a correctness check
+   - d) BLEU is broken
+
+2. Five judges vote 3 to 2 on a reply. What should a jury setup do with it?
+   - a) Send it to a person: the split itself is the signal
+   - b) Fail it: any no is a fail
+   - c) Ask the same judge again
+   - d) Pass it: the majority said yes
+
+3. You classify each message's intent into 12 labels. Which metric first?
+   - a) BERTScore
+   - b) Exact match on the label (accuracy), per label
+   - c) G-Eval
+   - d) BLEU against the label
+
+## Lab 11
+
 1. Most of the 8.5 days it takes to release prompt v13 are spent on...
    - a) Judge calibration
-   - b) CI runs
-   - c) The 7-day A/B test: waiting for evidence from real customers
-   - d) The nightly suite
+   - b) The 7-day A/B test: waiting for evidence from real customers
+   - c) The nightly suite
+   - d) CI runs
 
 2. Which lever is cheapest to keep, and what does turning it off cost?
-   - a) The judge cache: without it, CI judging costs ≈ 6.7× more
-   - b) Tail sampling: no effect
-   - c) Calibration: saves $10,000
-   - d) The A/B test: free
+   - a) Tail sampling: no effect
+   - b) The judge cache: without it, CI judging costs ≈ 6.7× more
+   - c) The A/B test: free
+   - d) Calibration: saves $10,000
 
 3. Quality drops and nobody deployed anything. Where do you look first?
-   - a) The tracing bill
-   - b) Manifest hashes live and the canary (prompt drift, model drift)
+   - a) Manifest hashes live and the canary (prompt drift, model drift)
+   - b) The golden set's size
    - c) The A/B test's SRM
-   - d) The golden set's size
+   - d) The tracing bill
 

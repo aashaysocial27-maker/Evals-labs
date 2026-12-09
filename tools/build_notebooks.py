@@ -17,7 +17,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "nblabs"))
 
-LABS = [f"lab{i:02d}" for i in range(11) if (HERE / "nblabs" / f"lab{i:02d}.py").exists()]
+LABS = [f"lab{i:02d}" for i in range(12) if (HERE / "nblabs" / f"lab{i:02d}.py").exists()]
 
 
 def build(cells, solution: bool):
@@ -47,7 +47,7 @@ def main():
     (docs / "quizzes.md").write_text(quiz.markdown(False) + "\n", encoding="utf-8")
     (docs / "quiz_answers.md").write_text(quiz.markdown(True) + "\n", encoding="utf-8")
     (docs / "concepts.md").write_text(
-        "# The 33 Evals concepts and the earlier concepts they build on\n\n"
+        "# The 44 Evals concepts and the earlier concepts they build on\n\n"
         "Generated from `evallab/concepts.py`.\n\n## By step\n\n" + concepts.coverage_table()
         + "\n\n## Chains\n\n" + "\n".join(f"- **{c}** ({' → '.join(map(str, ids))}): {concepts.CHAIN_LINES[c]}"
                                           for c, ids in concepts.CHAINS.items())

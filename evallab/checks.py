@@ -213,3 +213,36 @@ def check_release_ok(fn):
     return _run(fn, ref_release_ok, cases, "release_ok",
                 "add up the days and the dollars across stages; both totals must be within the budget "
                 "(≤ 10 days and ≤ $600).")
+
+
+# ------------------------------------------------------------------ Lab 10 · Pick the metric
+def ref_unigram_f1(pred: str, ref: str) -> float:
+    from collections import Counter
+    p, r = pred.lower().split(), ref.lower().split()
+    overlap = sum((Counter(p) & Counter(r)).values())
+    if not overlap:
+        return 0.0
+    prec, rec = overlap / len(p), overlap / len(r)
+    return round(2 * prec * rec / (prec + rec), 3)
+
+
+def check_unigram_f1(fn):
+    return _run(fn, ref_unigram_f1, [("the refund is due", "the refund is due"), ("refund in 3 days", "refund in 5 days"),
+                                     ("hello", "goodbye"), ("a a b", "a b b c")], "unigram_f1",
+                "Lower-case and split both texts into words. overlap = words shared, counting repeats only as often as "
+                "both have them (Counter(p) & Counter(r)). precision = overlap / words in pred, recall = overlap / "
+                "words in ref, F1 = 2PR / (P + R); 0 if no overlap; round to 3.", close=0.001)
+
+
+def ref_dag_score(answers: list, fail_scores: list, top: int = 5) -> int:
+    for ok, sc in zip(answers, fail_scores):
+        if not ok:
+            return sc
+    return top
+
+
+def check_dag_score(fn):
+    return _run(fn, ref_dag_score, [([True, True, True, True], [0, 0, 1, 3]), ([True, False, True, True], [0, 0, 1, 3]),
+                                    ([True, True, True, False], [0, 0, 1, 3]), ([False, False, False, False], [0, 0, 1, 3]),
+                                    ([True, True, False, True], [0, 0, 1, 3])], "dag_score",
+                "Walk the answers in order; at the first False return that node's fail score; if all are True return top.")

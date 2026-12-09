@@ -3,7 +3,7 @@
     from evallab.playground import launch
     launch()            # in Colab: prints a public link to share; elsewhere http://127.0.0.1:7860
 
-Tabs follow the nine steps of the Evals decks, plus Lab 0 and the capstone. Each tab names the Evals concepts it
+Tabs follow the ten steps of the Evals decks, plus Lab 0 and the capstone. Each tab names the Evals concepts it
 covers and links (one line each) only the earlier LLM, RAG, System Design and Agents concepts it uses: no
 re-teaching.
 """
@@ -17,8 +17,8 @@ import pandas as pd
 
 from llmlab import keys, models, providers
 
-from . import (agenteval, bridge, capstone, concepts, cost, experiment, grounding, monitor, reliability, score,
-               testset, trace, world)
+from . import (agenteval, bridge, capstone, concepts, cost, experiment, grounding, metrics, monitor, reliability,
+               score, testset, trace, world)
 
 warnings.filterwarnings("ignore", message=".*IProgress not found.*")
 CSS = ".gradio-container {max-width: 1250px !important}"
@@ -47,6 +47,31 @@ def back(*ids: int) -> str:
 
 
 # ------------------------------------------------------------------ views (plain functions: tested without a browser)
+def metric_view(reply: str, output: str, has_reference: bool, risk: str, budget: float):
+    """Lab 10: every metric on one reply, the 8-case scorecard, and a metric plan for the situation picked."""
+    reply = (reply or "").strip() or metrics.REFERENCE
+    r, b, d = metrics.rouge(reply, metrics.REFERENCE), metrics.bertscore(reply, metrics.REFERENCE), metrics.dag(reply)
+    one = [{"metric": "34 Exact match", "score": metrics.exact_match(reply, metrics.REFERENCE)},
+           {"metric": "35 BLEU", "score": metrics.bleu(reply, metrics.REFERENCE)},
+           {"metric": "36 ROUGE-L", "score": r["rougeL"]},
+           {"metric": "37 BERTScore F1 (toy vectors)", "score": b["f1"]},
+           {"metric": "38 Embedding similarity", "score": metrics.embedding_similarity(reply, metrics.REFERENCE)},
+           {"metric": "44 Answer correctness", "score": metrics.answer_correctness(reply)["score"]},
+           {"metric": "42 Rule checks", "score": "pass" if metrics.rule_checks(reply)["pass"] else
+            "fail: " + "; ".join(metrics.rule_checks(reply)["failed"])},
+           {"metric": "39 G-Eval (offline rules)", "score": metrics.g_eval(reply)["score"]},
+           {"metric": "40 Jury votes", "score": ", ".join(f"{k}: {'pass' if v else 'fail'}"
+                                                         for k, v in metrics.jury_vote(reply)["votes"].items())},
+           {"metric": "41 DAG", "score": f"{d['score']}/5 · {d['reason']}"}]
+    info = (f"**Reference:** {metrics.REFERENCE}\n\n**DAG path:** " + " → ".join(d["path"]))
+    plan = metrics.choose(output, has_reference, risk, 1_000_000, budget)
+    return (info, _df(one), _df([{k: v for k, v in row.items() if k != "why"} for row in metrics.scorecard()]),
+            _df(metrics.separation()), _df(plan), _df(metrics.THREE_QUESTIONS and
+                                                  [{"what could go wrong": a, "how to catch it": b_, "evidence": c}
+                                                   for a, b_, c in metrics.THREE_QUESTIONS]))
+
+
+
 def bridge_view():
     return (f"**Draft (v12):** {world.DRAFT}\n\n**Final (v13):** {world.FINAL}", _df(bridge.eyeball()),
             _df(bridge.journey()), _df(bridge.WHAT_CHANGES), _kv(bridge.eval_share()))
@@ -387,6 +412,25 @@ def build_ui():
                 mc = gr.Dataframe(label="Weighting the thumbs-down")
             mpl = gr.LinePlot(x="week", y="CUSUM", label="CUSUM (alarm above 4)")
             mb.click(monitor_view, [md_, ms, mz], [mi, mp, mf, mc, mpl])
+
+        with gr.Tab("🎯 10 · Pick the metric"):
+            gr.HTML(header(10))
+            gr.Markdown(back(*concepts.LABS[10][2]))
+            xr = gr.Textbox(metrics.CASES[3][1], label="A reply to Asha (try changing one word)", lines=2)
+            with gr.Row():
+                xo = gr.Dropdown(["free text", "label", "summary", "agent"], value="free text", label="What it outputs")
+                xh = gr.Checkbox(True, label="We have reference answers")
+                xk = gr.Dropdown(["high", "low"], value="high", label="Risk if wrong")
+                xb = gr.Slider(0, 20, 10, step=1, label="Budget, $ per 1,000 replies")
+            xbtn = gr.Button("Score it and plan", variant="primary")
+            xi = gr.Markdown()
+            xone = gr.Dataframe(label="Every metric on this reply", wrap=True)
+            xsc = gr.Dataframe(label="Scorecard: 8 replies, people's label vs each metric", wrap=True)
+            with gr.Row():
+                xse = gr.Dataframe(label="Which metrics agree with people", wrap=True)
+                xpl = gr.Dataframe(label="Your metric plan", wrap=True)
+            xtq = gr.Dataframe(label="What could go wrong? How would I catch it? Where is the evidence?", wrap=True)
+            xbtn.click(metric_view, [xr, xo, xh, xk, xb], [xi, xone, xsc, xse, xpl, xtq])
 
         with gr.Tab("🏁 Capstone · Your platform"):
             gr.Markdown("Pick your levers. The release budget for v13 and the monthly plan run on your design.")

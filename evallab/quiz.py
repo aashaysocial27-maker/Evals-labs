@@ -150,6 +150,21 @@ QUIZ = {
          "Shewhart catches sudden drops (week 48); CUSUM catches the slow slide about 8 weeks in."),
     ],
     10: [
+        ("A reply says \"within 3 working days\" where the reference says 5. BLEU 0.79, embedding similarity 1.0. "
+         "What does that tell you?",
+         ["Overlap and meaning scores can't see a changed number: add a rule or a correctness check",
+          "The reply is nearly right, so it can ship", "BLEU is broken", "Lower the BLEU pass mark"], "a",
+         "One word changed the promise. Lexical and embedding scores reward the shared words; facts need their own check."),
+        ("Five judges vote 3 to 2 on a reply. What should a jury setup do with it?",
+         ["Send it to a person: the split itself is the signal", "Pass it: the majority said yes",
+          "Fail it: any no is a fail", "Ask the same judge again"], "a",
+         "Unanimous votes can be automated; split votes are where the judges are unsure, and people add most value."),
+        ("You classify each message's intent into 12 labels. Which metric first?",
+         ["Exact match on the label (accuracy), per label", "BLEU against the label", "G-Eval",
+          "BERTScore"], "a",
+         "A label is right or wrong; nothing to judge. Exact match is free, instant and impossible to argue with."),
+    ],
+    11: [
         ("Most of the 8.5 days it takes to release prompt v13 are spent on...",
          ["The 7-day A/B test: waiting for evidence from real customers", "CI runs", "The nightly suite",
           "Judge calibration"], "a",

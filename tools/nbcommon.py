@@ -91,7 +91,7 @@ def concept_header(lab: int) -> tuple:
     chains = ", ".join(f"**{c}**" for c, m in concepts.CHAINS.items() if set(ids) & set(m))
     return md(f"""
 > ### 🎯 Concepts covered in this lab
-> Step {lab} of 9 · **{title}** · *{question}*
+> Step {lab} of {len(concepts.LABS)} · **{title}** · *{question}*
 >
 > | # | Concept | In one line |
 > |---|---|---|

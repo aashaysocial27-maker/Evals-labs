@@ -27,7 +27,8 @@ It's the fifth track:
 | 7 | Cost & speed | 16 Cost per request · 17 P95 latency | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/Evals-labs/blob/main/notebooks/07_cost_and_speed.ipynb) | [guide](docs/guides/lab07_for_managers.md) |
 | 8 | Experiment | 11 A/B testing prompts · 12 A/B testing models · 30 Interleaving · 31 Multi-armed bandits | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/Evals-labs/blob/main/notebooks/08_experiment.ipynb) | [guide](docs/guides/lab08_for_managers.md) |
 | 9 | Monitor | 29 User feedback loops · 32 Data drift · 33 Model drift | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/Evals-labs/blob/main/notebooks/09_monitor.ipynb) | [guide](docs/guides/lab09_for_managers.md) |
-| 10 | **Capstone** | the evaluation platform: release budget, monthly plan, decision register, incident playbook | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/Evals-labs/blob/main/notebooks/10_capstone.ipynb) | [reading guide](docs/guides/capstone_for_managers.md) |
+| 10 | Pick the metric | 42 Rule-based checks · 34 Exact match · 35 BLEU · 36 ROUGE · 38 Embedding similarity · 37 BERTScore · 44 Answer correctness · 39 G-Eval · 40 LLM juries · 41 DAG evaluation · 43 Safety evals | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/Evals-labs/blob/main/notebooks/10_pick_the_metric.ipynb) | [guide](docs/guides/lab10_for_managers.md) |
+| 11 | **Capstone** | the evaluation platform: release budget, monthly plan, decision register, incident playbook | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/Evals-labs/blob/main/notebooks/11_capstone.ipynb) | [reading guide](docs/guides/capstone_for_managers.md) |
 
 Running it for a group? See the [facilitator guide](docs/facilitator_guide.md), the [quick checks](docs/quizzes.md)
 ([answers](docs/quiz_answers.md)) and the [concept list](docs/concepts.md).
@@ -90,6 +91,7 @@ launch()        # in Colab: a public link you can share while the notebook runs
 - **💰 7 · Cost & speed**: cache hit rate, the traffic mix, queues and hedging.
 - **🧫 8 · Experiment**: size an A/B test, peek at it, run the bandit.
 - **📡 9 · Monitor**: PSI for question drift, Shewhart and CUSUM for model drift.
+- **🎯 10 · Pick the metric**: change one word in a reply and watch eleven metrics react; the scorecard against people's labels; a priced metric plan.
 - **🏁 Capstone**: pick your levers; release budget, monthly plan, blind spots and the playbook.
 
 ## Layout

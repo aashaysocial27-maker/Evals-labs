@@ -1,4 +1,4 @@
-"""The 33 Evals concepts, the 9 steps (one lab each), the 9 chains, and the links back to the earlier tracks.
+"""The 44 Evals concepts, the 10 steps (one lab each), the 10 chains, and the links back to the earlier tracks.
 
 Numbers follow the Evals decks (Beginners, Intermediate, Advanced). "Evals 9" is concept 9 of this track; "LLM 14",
 "RAG 21", "SD 8" and "Agents 30" are concepts of the LLM Concepts, RAG Concepts, AI System Design and AI Agents
@@ -63,6 +63,18 @@ CONCEPTS: dict[int, tuple[str, int, str]] = {
                                    "testing."),
     32: ("Data drift", 9, "Notice when what users ask about changes, so your tests still match reality."),
     33: ("Model drift", 9, "Notice when the model's behaviour changes even though your prompt and data did not."),
+    34: ("Exact match", 10, "Is the output exactly the expected one, after normalising? Ideal for labels and IDs."),
+    35: ("BLEU", 10, "How many of the output's short phrases also appear in the reference (precision-minded)."),
+    36: ("ROUGE", 10, "How much of the reference's words and phrases the output covers (recall-minded)."),
+    37: ("BERTScore", 10, "Match each word to its closest word on the other side using word vectors, then average."),
+    38: ("Embedding similarity", 10, "Cosine between one vector for the output and one for the reference."),
+    39: ("G-Eval", 10, "A judge writes evaluation steps for a criterion, follows them, and gives a "
+                       "probability-weighted score."),
+    40: ("LLM juries", 10, "Several judges vote; the majority decides and a split vote goes to a person."),
+    41: ("DAG evaluation", 10, "A graph of small yes/no questions; the first 'no' sets the score and the reason."),
+    42: ("Rule-based checks", 10, "Deterministic checks (patterns, schemas, lengths): free, instant and explainable."),
+    43: ("Safety evals", 10, "Attack prompts run on every release, reported as an unsafe rate with its range."),
+    44: ("Answer correctness", 10, "Does the answer state the reference facts without contradicting them?"),
 }
 
 # lab: (title, the question it answers for Asha's conversation, concept ids in deck order, notebook name)
@@ -81,6 +93,8 @@ LABS: dict[int, tuple[str, str, list[int], str]] = {
         "07_cost_and_speed"),
     8: ("Experiment", "Is the new version better for real customers?", [11, 12, 30, 31], "08_experiment"),
     9: ("Monitor", "Is it still good next month, as customers and models change?", [29, 32, 33], "09_monitor"),
+    10: ("Pick the metric", "Which metric catches each way this can go wrong, at a price we can pay?",
+         [42, 34, 35, 36, 38, 37, 44, 39, 40, 41, 43], "10_pick_the_metric"),
 }
 
 CHAINS = {
@@ -93,6 +107,7 @@ CHAINS = {
     "Budget": [16, 17, 12],
     "Experiment": [11, 30, 31],
     "Production": [29, 32, 33],
+    "Metric": [42, 34, 35, 36, 38, 37, 44, 39, 40, 41, 43],
 }
 CHAIN_LINES = {
     "Test set": "From real failures to a test set you can trust.",
@@ -104,9 +119,10 @@ CHAIN_LINES = {
     "Budget": "Quality is not enough: it must be affordable and fast.",
     "Experiment": "From offline scores to proof with real customers.",
     "Production": "Keeping the eval true as the world changes.",
+    "Metric": "From \"what could go wrong?\" to the cheapest metric that catches it.",
 }
 LAB_COLOURS = {1: "#0f766e", 2: "#2563eb", 3: "#7c3aed", 4: "#c026d3", 5: "#dc2626", 6: "#d97706", 7: "#059669",
-               8: "#0891b2", 9: "#4b5563"}
+               8: "#0891b2", 9: "#4b5563", 10: "#be123c"}
 
 # Evals concept -> [(track, earlier concept id, how this concept uses it)]. Only the earlier concepts each one
 # really uses. Concepts with no entry are new in this track (error analysis, human labels, pairwise comparison,
@@ -155,6 +171,12 @@ BACK: dict[int, list[tuple[str, int, str]]] = {
     32: [("RAG", 4, "drift in what people ask can be measured on embeddings, not only on intent labels"),
          ("Agents", 7, "the intent classifier's labels give the distribution to compare")],
     33: [("LLM", 16, "pin a dated model version, as in model selection, so a silent change can be caught")],
+    38: [("RAG", 4, "the same embeddings that find chunks now compare an answer with its reference"),
+         ("RAG", 5, "and the score is the same cosine similarity")],
+    37: [("RAG", 4, "one vector per word instead of one per text: the matching is what's new")],
+    44: [("RAG", 14, "search can find the evidence (a hit) and the answer still get the fact wrong")],
+    42: [("LLM", 9, "a schema check on a structured output is the simplest rule there is")],
+    43: [("LLM", 14, "an unsafe answer is checked like a hallucination: counted on a fixed set, with a range")],
 }
 
 NOTEBOOK = {"LLM": "https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/",
@@ -241,7 +263,7 @@ def map_html(highlight=()) -> str:
 
 
 def check() -> None:
-    every = list(range(1, 34))
+    every = list(range(1, 45))
     assert sorted(CONCEPTS) == every
     assert sorted(i for _, _, ids, _ in LABS.values() for i in ids) == every
     assert sorted(i for ids in CHAINS.values() for i in ids) == every     # Budget takes A/B models (12) from step 8
