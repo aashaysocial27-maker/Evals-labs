@@ -1,4 +1,4 @@
-"""Step 5 · Run reliably: repeat runs (19), failure handling (3), regression evals in CI (6), prompt drift checks (27).
+"""Step 5 · Run reliably: repeat runs (17), failure handling (18), regression evals in CI (19), prompt drift checks (20).
 
     from evallab import reliability as rl
     rl.score_sd(k=3)                 # 1.22 points: how much the pass rate wobbles between runs
@@ -16,7 +16,7 @@ import json
 import math
 import random
 
-# ------------------------------------------------------------------ 19 · Repeat runs for flaky results
+# ------------------------------------------------------------------ 17 · Repeat runs for flaky results
 def score_sd(k: int = 1, n: int = 800, var_cases: float = 0.10, var_runs: float = 0.06) -> float:
     """Standard deviation of the pass rate, in points: Var = σ²_cases / n + σ²_runs / (n · k)."""
     return round(math.sqrt(var_cases / n + var_runs / (n * k)) * 100, 2)
@@ -47,7 +47,7 @@ def flaky_cases(n: int = 800, k: int = 3, seed: int = 19) -> dict:
             "pass^3 (all 3 pass)": f"{always / n:.1%}"}
 
 
-# ------------------------------------------------------------------ 3 · Failure handling
+# ------------------------------------------------------------------ 18 · Failure handling
 STATES = ("pass", "fail", "error", "skipped")
 
 
@@ -88,7 +88,7 @@ def harness(cases: int = 1_440, runs: int = 3, error_rate: float = 0.005, retrie
             "run valid (errors ≤ 2 %)": err_share <= 0.02}
 
 
-# ------------------------------------------------------------------ 6 · Regression evals in CI
+# ------------------------------------------------------------------ 19 · Regression evals in CI
 def mcnemar(b: int, c: int, correction: bool = True) -> dict:
     """Paired test on the same cases: b = passed on main, failed on the PR; c = the reverse. Only those count."""
     x = ((abs(b - c) - (1 if correction else 0)) ** 2) / (b + c)
@@ -130,7 +130,7 @@ def ci_gate(b: int = 12, c: int = 2, smoke_pass: float = 0.95, smoke_floor: floa
              "decision": "block" if smoke_ok and "block" in m["verdict"] else "merge" if smoke_ok else "not run"}]
 
 
-# ------------------------------------------------------------------ 27 · Prompt drift checks
+# ------------------------------------------------------------------ 20 · Prompt drift checks
 RELEASE_V13 = {
     "system": "You are ExampleBank's assistant. Quote refund periods exactly as the policy states them.",
     "tools": ["find_customer", "list_txns", "open_dispute", "send_sms"],

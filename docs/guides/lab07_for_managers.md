@@ -1,18 +1,18 @@
 # Lab 7 · Cost & speed · a 10-minute guide for managers
 
-**Concepts covered:** 16 Cost per request · 17 P95 latency
+**Concepts covered:** 25 Cost per request · 26 P95 latency
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
 Asha's reply cost **3.96¢**; without the prompt cache, 8.5¢. The number that matches the outcome is **16¢ per resolved dispute**, against 80¢ for a person. On 3 Dec disputes jumped to 21 % of traffic and the daily bill from $19,000 to about $22,900.
 
-## 1 · Cache (3 min) · concept 16
+## 1 · Cache (3 min) · concept 25
 Open **💰 7 · Cost & speed**, move **Cache hit rate** from 1 to 0.
 
-## 2 · Traffic mix (3 min) · concept 16
+## 2 · Traffic mix (3 min) · concept 25
 Move **Disputes' share of traffic** to 0.21: the 3 Dec bill.
 
-## 3 · Queues (4 min) · concept 17
+## 3 · Queues (4 min) · concept 26
 Move **Provider utilisation** past 0.8: waiting grows fast. Hence the alarm at 70 %.
 
 > **Takeaway:** price the outcome, not the call; keep utilisation below the knee.

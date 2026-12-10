@@ -1,4 +1,4 @@
-"""Step 8 · Experiment: A/B testing prompts (11), A/B testing models (12), interleaving (30), multi-armed bandits (31).
+"""Step 8 · Experiment: A/B testing prompts (27), A/B testing models (28), interleaving (29), multi-armed bandits (30).
 
     from evallab import experiment as ex
     ex.n_per_arm(0.74, 0.78)              # ≈ 1,780 conversations per arm (1,340 with CUPED)
@@ -22,7 +22,7 @@ def _phi(z: float) -> float:
     return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
-# ------------------------------------------------------------------ 11 · A/B testing prompts
+# ------------------------------------------------------------------ 27 · A/B testing prompts
 def assign(user: str, experiment: str = "refund-wording-v13", split: float = 0.5) -> dict:
     """Hash (experiment, user) to a number in [0, 1): the same user always lands in the same arm."""
     u = int(hashlib.sha256(f"{experiment}:{user}".encode()).hexdigest()[:8], 16) / 16 ** 8
@@ -75,7 +75,7 @@ def peeking(looks: int = 10, n_per_look: int = 200, tests: int = 2_000, p: float
             f"false winners, stop at the first of {looks} looks": f"{hit_any / tests:.0%}"}
 
 
-# ------------------------------------------------------------------ 12 · A/B testing models
+# ------------------------------------------------------------------ 28 · A/B testing models
 CANDIDATES = [  # clarifying step: quality (judged), cost ¢ per call, latency s
     {"model": "large", "quality": 92, "cents": 0.5, "seconds": 1.1},
     {"model": "medium", "quality": 92, "cents": 0.25, "seconds": 0.7},
@@ -108,7 +108,7 @@ def model_switch(calls_a_day: int = 100_000, old_cents: float = 0.5, new_cents: 
             "shadow lane $ a day": round(calls_a_day * shadow_share * new_cents / 100)}
 
 
-# ------------------------------------------------------------------ 30 · Interleaving
+# ------------------------------------------------------------------ 29 · Interleaving
 RANKER_A = ["FAQ: autopay", "Refund FAQ", "POL-12 §3", "Biller notice"]
 RANKER_B = ["POL-12 §3", "Refund FAQ", "Dispute form", "FAQ: autopay"]
 
@@ -159,7 +159,7 @@ def interleave_vs_ab(ctr: float = 0.30, lift: float = 0.013, interleave_queries:
     return {"interleaving searches": interleave_queries, "A/B searches (both arms)": round(2 * n, -3)}
 
 
-# ------------------------------------------------------------------ 31 · Multi-armed bandits
+# ------------------------------------------------------------------ 30 · Multi-armed bandits
 WORDINGS = {"A": 0.70, "B": 0.71, "C": 0.78}     # true share of messages with no follow-up needed (unknown in life)
 
 

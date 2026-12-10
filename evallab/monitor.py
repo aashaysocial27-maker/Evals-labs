@@ -1,4 +1,4 @@
-"""Step 9 · Monitor: user feedback loops (29), data drift (32), model drift (33).
+"""Step 9 · Monitor: user feedback loops (31), data drift (32), model drift (33).
 
     from evallab import monitor
     monitor.feedback_correction()      # thumbs-down over-represent unhappy users: weight by who gives feedback
@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 import random
 
-# ------------------------------------------------------------------ 29 · User feedback loops
+# ------------------------------------------------------------------ 31 · User feedback loops
 def feedback_volume(replies: int = 1_000_000, explicit: float = 0.03, negative: float = 0.024,
                     rephrase: float = 0.011) -> list[dict]:
     fb = replies * explicit
@@ -46,7 +46,7 @@ def triage(thumbs_down_a_week: int = 5_040, budget: int = 500, seed: int = 29) -
     confirmed = sum(rng.random() < 0.46 for _ in range(sample))
     new_cases = sum(rng.random() < 0.15 for _ in range(confirmed))
     return {"thumbs-down a week": thumbs_down_a_week, "read by people": sample, "confirmed failures": confirmed,
-            "new golden cases": new_cases, "loop": "feedback → triage → error analysis (2) → golden set (1) → CI (6)"}
+            "new golden cases": new_cases, "loop": "feedback → triage → error analysis (1) → golden set (3) → CI (19)"}
 
 
 # ------------------------------------------------------------------ 32 · Data drift

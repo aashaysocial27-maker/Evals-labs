@@ -1,4 +1,4 @@
-"""Lab 4 · Agents: tool call accuracy (Evals 24), trajectory evals (25), multi-turn evals (7), multi-session evals (8)."""
+"""Lab 4 · Agents: tool call accuracy (Evals 13), trajectory evals (14), multi-turn evals (15), multi-session evals (16)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "04_agents"
@@ -20,7 +20,7 @@ across days. Each of those needs its own eval: the final text can look perfect w
     code('''from evallab import agenteval, checks
 # What: Load the course helpers: agent evaluation tools and checks. Why: agents take many steps, so each must be judged, not just the reply.'''),
     md(f"""
-## Part A · Right tool, right arguments {concept_tag(24)}
+## Part A · Right tool, right arguments {concept_tag(13)}
 
 Asha's four tool calls under prompt v12, each compared with the reference **by meaning** (same date, same amount),
 not as strings:
@@ -50,7 +50,7 @@ Fixing the 14 date-format errors with a strict schema lifts per-call accuracy fr
 0.89. (The deck's v13 reaches 98.6 % by also fixing look-alike tools: `open_dispute` vs `complaint_ticket` is where
 the confusion matrix shows most wrong picks.)
 
-## Part B · The whole path {concept_tag(25)}
+## Part B · The whole path {concept_tag(14)}
 
 Grade the **end state** first (right dispute, right amount, one SMS), then the **rules** (look before you dispute;
 nothing forbidden), then **efficiency** (reference steps ÷ actual steps).
@@ -87,7 +87,7 @@ good the final reply. Extra steps are also money:
 """),
     code('''print(agenteval.wasted_steps())   # What: Print the wasted steps. Why: every extra step costs time and money.'''),
     md(f"""
-## Part C · A whole conversation {concept_tag(7)}
+## Part C · A whole conversation {concept_tag(15)}
 
 Asha's four turns. Each must still carry what earlier turns established: the amount and date from turn 1, the
 dispute ID and the policy period from turn 2.
@@ -115,7 +115,7 @@ v13 resolves more goals (**87 % → 93 %**) in fewer turns (**4.7 → 4.0**). Bu
 conversations: its turn counts are close, its messages are far too wordy (KS 0.4), so it gets re-prompted to write
 like customers. About 280 runs give ± 3 points.
 
-## Part D · Days apart {concept_tag(8)}
+## Part D · Days apart {concept_tag(16)}
 
 Session 1 opens the dispute on 3 Dec; session 2, on 8 Dec, asks for news. Does it remember, and never leak another
 customer's dispute?

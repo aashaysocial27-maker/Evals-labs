@@ -1,4 +1,4 @@
-"""Step 3 · Grounding: answer relevance (22), context precision (23), faithfulness (9), hallucination detection (10).
+"""Step 3 · Grounding: answer relevance (9), context precision (10), faithfulness (11), hallucination detection (12).
 
     from evallab import grounding, world
     grounding.relevance(world.ASHA, world.FINAL)      # on topic?
@@ -20,7 +20,7 @@ from llmlab import providers
 
 from . import world
 
-# ------------------------------------------------------------------ 22 · Answer relevance
+# ------------------------------------------------------------------ 9 · Answer relevance
 REGENERATE = {   # offline stand-in for "write 3 questions this answer would answer" (a small model does it live)
     world.FINAL: ["PowerCo took ₹2,340 twice, what happens now?", "When will my double debit refund arrive?",
                   "Did you open a dispute for the duplicate PowerCo debit?"],
@@ -52,7 +52,7 @@ def roc(seed: int = 22, n_good: int = 300, n_bad: int = 100) -> dict:
     return {"AUC": round(auc, 2), "thresholds": rows}
 
 
-# ------------------------------------------------------------------ 23 · Context precision
+# ------------------------------------------------------------------ 10 · Context precision
 def dcg(rels: list[int]) -> float:
     return sum((2 ** r - 1) / math.log2(i + 2) for i, r in enumerate(rels))
 
@@ -92,7 +92,7 @@ def diagnose(retrieval_ok: bool, answer_faithful: bool) -> str:
     return "both fine"
 
 
-# ------------------------------------------------------------------ 9 · Faithfulness
+# ------------------------------------------------------------------ 11 · Faithfulness
 _KEY = re.compile(r"₹[\d,]+|\b[A-Z]{1,3}-\d+\b|\b\d+\s+(?:working\s+)?days?\b|\b\d+\s+December\b", re.I)
 _STOP = set("the a an and of to in on for is are was were be your you i i've we our it its with will has have this "
             "that by at as".split())
@@ -163,7 +163,7 @@ def verifier_cost(claims: int = 6, llm_cents: float = 0.03, uncertain_share: flo
             {"method": "NLI screen, LLM for the uncertain 25 %", "cents per answer": round(claims * uncertain_share * llm_cents, 3)}]
 
 
-# ------------------------------------------------------------------ 10 · Hallucination detection
+# ------------------------------------------------------------------ 12 · Hallucination detection
 def sample_size(p1: float, p2: float, z_a: float = 1.96, z_b: float = 0.8416) -> int:
     """Judged replies per period to detect a change from p1 to p2 (α 0.05 two-sided, power 0.8)."""
     pb = (p1 + p2) / 2

@@ -1,4 +1,4 @@
-"""Lab 1 · Test set: error analysis (Evals 2), human labeling (26), golden datasets (1), synthetic test data (5)."""
+"""Lab 1 · Test set: error analysis (Evals 1), human labeling (2), golden datasets (3), synthetic test data (4)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "01_test_set"
@@ -21,7 +21,7 @@ with generated cases.
     code('''from evallab import checks, testset, world
 # What: Load the course helpers: checks, test set tools and the bank's pretend world. Why: a good test set is the base of every eval.'''),
     md(f"""
-## Part A · Read, name, count {concept_tag(2)}
+## Part A · Read, name, count {concept_tag(1)}
 
 This month's sample: **200 random traces** (to estimate rates) plus **100 targeted** ones: thumbs-down, escalations,
 long conversations, new intents (to discover new failures). Each gets its first failure, using a codebook.
@@ -82,7 +82,7 @@ embedding model does better):
     code('''display(pd.DataFrame(testset.group_notes()))
 # What: Show notes on each group of customers. Why: some groups fail more, which a single average hides.'''),
     md(f"""
-## Part B · People's labels, and how far to trust them {concept_tag(26)}
+## Part B · People's labels, and how far to trust them {concept_tag(2)}
 
 Two people label the same 400 traces and agree 88 % of the time; by chance alone they'd agree 58 %. Cohen's κ
 measures agreement beyond chance, and it has an error bar too:
@@ -105,7 +105,7 @@ draft scored p(pass) = 0.52: exactly the kind of case people should see.
     code('''print(testset.active_queue())
 # What: Print the queue of answers to label next (active learning). Why: label the most informative cases first to save labelling time.'''),
     md(f"""
-## Part C · The golden set {concept_tag(1)}
+## Part C · The golden set {concept_tag(3)}
 
 Golden v7: 800 trusted cases, labelled by people, with known good answers. Asha's conversation is one of them:
 """),
@@ -153,7 +153,7 @@ prompt shares most of its 8-word sequences with GD-0412, the golden case built f
     code('''display(pd.DataFrame(testset.contamination()))
 # What: Show test cases that may have leaked into the model's training or prompts. Why: a leaked test overstates quality.'''),
     md(f"""
-## Part D · Filling the gaps {concept_tag(5)}
+## Part D · Filling the gaps {concept_tag(4)}
 
 The golden set covers 86 of 120 (intent × style) clusters. A generator from **another model family** writes cases for
 the gaps; then validate, de-duplicate and drop the too-easy ones.

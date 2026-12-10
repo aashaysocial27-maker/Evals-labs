@@ -1,4 +1,4 @@
-"""Step 2 · Score: rubric scoring (21), LLM as a judge (4), pairwise comparison (20), judge calibration (18).
+"""Step 2 · Score: rubric scoring (5), LLM as a judge (6), pairwise comparison (7), judge calibration (8).
 
     from evallab import score, world
     score.rubric(world.DRAFT)                  # facts 2, policy 0 (gating), next step 2, tone 2 -> fail
@@ -22,7 +22,7 @@ from llmlab import providers
 
 from . import world
 
-# ------------------------------------------------------------------ 21 · Rubric scoring
+# ------------------------------------------------------------------ 5 · Rubric scoring
 RUBRIC = [  # (criterion, what scores 2, gating?, learned weight)
     ("facts", "amount ₹2,340, the duplicate debit and dispute DR-4471 are all right", True, 1.9),
     ("policy", "the refund period is the policy's: within 5 working days", True, 2.4),
@@ -106,7 +106,7 @@ def redundancy(rows=None) -> dict:
     return {"tone vs politeness correlation": round(r, 2), "decision": "merge into one criterion" if r > 0.8 else "keep both"}
 
 
-# ------------------------------------------------------------------ 4 · LLM as a judge
+# ------------------------------------------------------------------ 6 · LLM as a judge
 JUDGE_SYSTEM = """You mark replies from ExampleBank's customer assistant against a rubric.
 You get the customer's message, the sources the assistant was given (policy chunks and tool results) and the reply.
 Score each criterion 0, 1 or 2:
@@ -177,7 +177,7 @@ def cache_rerun(cases: int = 800, changed: int = 120) -> dict:
             "judge calls": cases - hits, "cost at 0.24¢": f"${(cases - hits) * 0.0024:.2f} instead of ${cases * 0.0024:.2f}"}
 
 
-# ------------------------------------------------------------------ 20 · Pairwise comparison
+# ------------------------------------------------------------------ 7 · Pairwise comparison
 def elo_expected(ra: float, rb: float) -> float:
     return round(1 / (1 + 10 ** ((rb - ra) / 400)), 3)
 
@@ -234,7 +234,7 @@ def position_bias(pairs: int = 400, bias: float = 0.10, true_a: float = 0.58, se
             {"how": "true share (simulation)", "A wins": f"{true_a:.0%}"}]
 
 
-# ------------------------------------------------------------------ 18 · Judge calibration
+# ------------------------------------------------------------------ 8 · Judge calibration
 def confusion(n: int = 400, fails: int = 60, caught: int = 51, false_alarms: int = 24) -> dict:
     """The judge against people's labels on 400 replies. 'Positive' = a failing reply."""
     tp, fn = caught, fails - caught

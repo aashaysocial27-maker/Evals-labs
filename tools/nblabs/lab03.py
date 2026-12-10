@@ -1,4 +1,4 @@
-"""Lab 3 · Grounding: answer relevance (Evals 22), context precision (23), faithfulness (9), hallucination detection
+"""Lab 3 · Grounding: answer relevance (Evals 9), context precision (10), faithfulness (11), hallucination detection
 (10)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
@@ -22,7 +22,7 @@ hallucinations rising right now?
     code('''from evallab import checks, grounding, world
 # What: Load the course helpers: checks, grounding tools and the bank's pretend world. Why: they let you check whether answers stick to the sources.'''),
     md(f"""
-## Part A · Does it answer the question? {concept_tag(22)}
+## Part A · Does it answer the question? {concept_tag(9)}
 
 Write three questions the reply would answer, embed them and the real question, and average the cosines. An
 off-topic reply (about autopay setup) scores lower than Asha's.
@@ -47,7 +47,7 @@ display(pd.DataFrame(r["thresholds"]))
 At **0.80** it catches about 82 % of off-topic replies and wrongly flags 6 % of good ones; at 0.85 it catches more and
 flags far more. Relevance is a cheap first filter: necessary, not sufficient.
 
-## Part B · Did search bring back the right text? {concept_tag(23)}
+## Part B · Did search bring back the right text? {concept_tag(10)}
 
 Asha's top 5 chunks, graded by people (2 = answers it, 1 = related, 0 = no):
 """),
@@ -88,7 +88,7 @@ said "3 days", the fault was in **generation**:
     code('''print(grounding.diagnose(retrieval_ok=True, answer_faithful=False))
 # What: Print the diagnosis when search was fine but the answer wasn't faithful. Why: tells you which part to fix.'''),
     md(f"""
-## Part C · Is every claim backed? {concept_tag(9)}
+## Part C · Is every claim backed? {concept_tag(11)}
 
 Split the reply into claims and check each against the sources: the five policy chunks and what the tools returned.
 """),
@@ -115,7 +115,7 @@ display(pd.DataFrame(grounding.verifier_cost()))
 A small NLI model screens every claim almost free; the LLM verifies only the uncertain quarter (numbers, dates):
 0.045¢ instead of 0.18¢ per reply.
 
-## Part D · Hallucinations, live {concept_tag(10)}
+## Part D · Hallucinations, live {concept_tag(12)}
 
 You can't judge a million replies a day. Judge by risk, then weight back:
 """),

@@ -26,7 +26,7 @@ TRANSACTIONS = [
     {"id": "T-5533", "date": "2026-12-02", "payee": "MetroCard", "amount": 500},
 ]
 
-# The top 5 chunks the search step returned for Asha's question, with people's relevance grade (0, 1, 2)
+# The top 5 chunks the search step returned for Asha's question, with people's relevance grade (0, 3, 1)
 CHUNKS = [
     {"id": "POL-12 §3", "title": "Refund timeline for disputed debits", "rel": 2,
      "text": "When a duplicate debit is disputed, the refund is credited to the customer's account within 5 working "

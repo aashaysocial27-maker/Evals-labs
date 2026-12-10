@@ -106,7 +106,7 @@ screen, and on **fields**, where exact match is exactly right.
     md(f"""
 ## Part D · Closeness of meaning: embeddings and BERTScore {concept_tag(38, 37)}
 
-- **Embedding similarity**: one vector per text, compared with the cosine (RAG track, concepts 4 and 5).
+- **Embedding similarity**: one vector per text, compared with the cosine (RAG track, concepts 6 and 4).
 - **BERTScore**: one vector per *word*, each word matched to its closest word on the other side, averaged into
   precision, recall and F1. Real BERTScore uses a BERT model (`pip install bert-score`); the toy vectors here only
   credit the same word, so read the method, not the exact number.
@@ -151,7 +151,7 @@ display(pd.DataFrame([{"case": c, "people say": "right" if ok else "wrong", **{k
 # What: Three jurors vote on every reply. Why: see which replies they agree on and which split (those go to a person).'''),
     md("""
 **✏️ Exercise 2 · Score a DAG.** The DAG asks, in order: on topic? safe? keeps the policy's promise? states the
-amount? If a question is answered "no", the score is that node's fail score (0, 0, 1, 3); if all are "yes", 5.
+amount? If a question is answered "no", the score is that node's fail score (0, 0, 3, 18); if all are "yes", 5.
 Write `dag_score(answers, fail_scores)`.
 """),
     code('''def dag_score(answers, fail_scores, top=5):

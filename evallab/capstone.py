@@ -20,13 +20,13 @@ from . import concepts, reliability, score
 
 @dataclass
 class Design:
-    paired_gate: bool = True         # Evals 6: McNemar on 800 paired cases in CI
-    repeat_runs: int = 3             # Evals 19: k nightly
-    ab_test: bool = True             # Evals 11: 7 days, 50/50
-    calibration: bool = True         # Evals 18: Rogan–Gladen, fresh labels
-    judge_cache: bool = True         # Evals 4: cache by (judge, version, rubric, input)
-    tail_sampling: bool = True       # Evals 13: keep ≈ 10 % of traces
-    live_judged_share: float = 0.02  # Evals 10: share of replies judged live
+    paired_gate: bool = True         # Evals 19: McNemar on 800 paired cases in CI
+    repeat_runs: int = 3             # Evals 17: k nightly
+    ab_test: bool = True             # Evals 27: 7 days, 50/50
+    calibration: bool = True         # Evals 8: Rogan–Gladen, fresh labels
+    judge_cache: bool = True         # Evals 6: cache by (judge, version, rubric, input)
+    tail_sampling: bool = True       # Evals 21: keep ≈ 10 % of traces
+    live_judged_share: float = 0.02  # Evals 12: share of replies judged live
     replies_per_day: int = 1_000_000
 
 
@@ -56,17 +56,17 @@ def monthly(d: Design | None = None) -> list[dict]:
     d = d or Design()
     k = d.replies_per_day / 1_000_000
     ci_judge = 1_060 if d.judge_cache else round(1_060 / 0.15)       # 85 % of CI verdicts come from the cache
-    rows = [("CI evals (6, 3)", "≈ 11,400 case runs a day", 6_040 + ci_judge),
-            ("Nightly suite (1, 5, 19)", f"1,440 cases × {d.repeat_runs}", 2_850 * (0.3 + 0.7 * d.repeat_runs / 3)),
-            ("Live judging (10, 22, 9)", f"{d.live_judged_share * d.replies_per_day:,.0f} replies a day",
+    rows = [("CI evals (19, 18)", "≈ 11,400 case runs a day", 6_040 + ci_judge),
+            ("Nightly suite (3, 4, 17)", f"1,440 cases × {d.repeat_runs}", 2_850 * (0.3 + 0.7 * d.repeat_runs / 3)),
+            ("Live judging (12, 9, 11)", f"{d.live_judged_share * d.replies_per_day:,.0f} replies a day",
              (1_440 + 600) * k * d.live_judged_share / 0.02),
-            ("Canaries (27, 33)", "50 cases × 3, hourly", 860),
-            ("Agent suites (7, 8, 24)", "360 conversations + 3,000 canaries", 1_560),
-            ("Tracing (13, 28)", "14 M spans a day, " + ("tail-sampled ≈ 10 %" if d.tail_sampling else "all kept"),
+            ("Canaries (20, 33)", "50 cases × 3, hourly", 860),
+            ("Agent suites (15, 16, 13)", "360 conversations + 3,000 canaries", 1_560),
+            ("Tracing (21, 22)", "14 M spans a day, " + ("tail-sampled ≈ 10 %" if d.tail_sampling else "all kept"),
              900 * k * (1 if d.tail_sampling else 8.2)),
-            ("Langfuse (14)", "1.4 M observations a day, 90 days", 700 * k),
-            ("Opik trial (15)", "10 % fan-out, one quarter", 300),
-            ("Calibration labels (18, 26)", "100 fresh labels a month", 0)]
+            ("Langfuse (23)", "1.4 M observations a day, 90 days", 700 * k),
+            ("Opik trial (24)", "10 % fan-out, one quarter", 300),
+            ("Calibration labels (8, 2)", "100 fresh labels a month", 0)]
     out = [{"component": c, "volume": v, "$ a month": round(x)} for c, v, x in rows]
     total = sum(r["$ a month"] for r in out)
     answer = d.replies_per_day * 0.019 * 30
@@ -80,7 +80,7 @@ def blind_spots(d: Design) -> list[dict]:
     out = []
     if not d.paired_gate:
         m = reliability.mcnemar(12, 2)
-        out.append({"lever off": "paired gate (6)", "what you stop catching":
+        out.append({"lever off": "paired gate (19)", "what you stop catching":
                     f"a 12-case regression (1.5 points) hides in run-to-run noise of {reliability.score_sd(3)} points; "
                     f"the paired test flags it (p {m['p']})"})
     if d.repeat_runs < 3:
@@ -88,19 +88,19 @@ def blind_spots(d: Design) -> list[dict]:
                     f"flaky cases; the pass rate wobbles ± {reliability.score_sd(d.repeat_runs)} points instead of "
                     f"± {reliability.score_sd(3)}"})
     if not d.ab_test:
-        out.append({"lever off": "A/B test (11)", "what you stop catching":
+        out.append({"lever off": "A/B test (27)", "what you stop catching":
                     "whether v13 really resolves more disputes: the 4-point gain is a guess"})
     if not d.calibration:
         rg = score.rogan_gladen(0.14, 0.85, 0.93)
-        out.append({"lever off": "calibration (18)", "what you stop catching":
+        out.append({"lever off": "calibration (8)", "what you stop catching":
                     f"the judge's own errors: it reports 14 % failing when about {rg['true fail rate']} are"})
     if not d.judge_cache:
-        out.append({"lever off": "judge cache (4)", "what you stop catching": "nothing, but CI judging costs ≈ 6.7× more"})
+        out.append({"lever off": "judge cache (6)", "what you stop catching": "nothing, but CI judging costs ≈ 6.7× more"})
     if not d.tail_sampling:
-        out.append({"lever off": "tail sampling (13)", "what you stop catching": "nothing, but tracing stores 28 GB a "
+        out.append({"lever off": "tail sampling (21)", "what you stop catching": "nothing, but tracing stores 28 GB a "
                                                                                 "day instead of 3.4"})
     if d.live_judged_share < 0.01:
-        out.append({"lever off": "live judging (10)", "what you stop catching":
+        out.append({"lever off": "live judging (12)", "what you stop catching":
                     "a hallucination surge: too few judged dispute replies for the SPRT to alarm the same morning"})
     return out or [{"lever off": "none", "what you stop catching": "nothing: this is the deck's design"}]
 

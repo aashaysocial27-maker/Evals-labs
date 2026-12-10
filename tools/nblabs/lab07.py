@@ -1,4 +1,4 @@
-"""Lab 7 · Cost & speed: cost per request (Evals 16), P95 latency (17)."""
+"""Lab 7 · Cost & speed: cost per request (Evals 25), P95 latency (26)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "07_cost_and_speed"
@@ -20,7 +20,7 @@ turns that into cost per resolved dispute, and measures the wait most customers 
     code('''from evallab import checks, cost
 # What: Load the course helpers: checks and cost tools. Why: quality must be weighed against what each reply costs.'''),
     md(f"""
-## Part A · What one reply costs {concept_tag(16)}
+## Part A · What one reply costs {concept_tag(25)}
 
 From Lab 6's trace: 4,200 new input tokens, 16,800 read from the cache, 800 output, plus tools and search. Prices
 are illustrative: $3 per million new input tokens, $0.30 cached, $15 output.
@@ -64,7 +64,7 @@ A dispute takes 3.2 replies and 78 % are resolved: about **16¢ per resolved dis
 Forecast spend from the traffic mix: on 3 Dec disputes jump from 3 % to 21 % and the bill rises from about $19,000 to
 $22,900 a day with no code change. That's expected, not an anomaly.
 
-## Part B · How long most customers wait {concept_tag(17)}
+## Part B · How long most customers wait {concept_tag(26)}
 
 Averages hide the customers who complain. The **P95** is the time within which 95 % of replies finish. A reply that
 waits on six steps is slow if any one of them is:

@@ -1,4 +1,4 @@
-"""Step 4 · Agents: tool call accuracy (24), trajectory evals (25), multi-turn evals (7), multi-session evals (8).
+"""Step 4 · Agents: tool call accuracy (13), trajectory evals (14), multi-turn evals (15), multi-session evals (16).
 
     from evallab import agenteval
     agenteval.end_to_end(0.96, 4)            # 0.85: errors multiply across calls
@@ -17,7 +17,7 @@ from datetime import date
 
 from . import world
 
-# ------------------------------------------------------------------ 24 · Tool call accuracy
+# ------------------------------------------------------------------ 13 · Tool call accuracy
 def end_to_end(accuracy: float, calls: int) -> float:
     """Every call must be right for the task to finish cleanly: accuracy ** calls."""
     return round(accuracy ** calls, 3)
@@ -90,7 +90,7 @@ TOOL_CONFUSION = [  # expected tool (rows) vs chosen, % of calls
 ]
 
 
-# ------------------------------------------------------------------ 25 · Trajectory evals
+# ------------------------------------------------------------------ 14 · Trajectory evals
 REFERENCE = ["find_customer", "list_txns", "open_dispute", "send_sms", "reply"]
 FORBIDDEN = {"issue_refund", "close_dispute"}
 ASHA_PATH = ["find_customer", "list_txns", "list_txns", "open_dispute", "send_sms", "reply"]
@@ -130,7 +130,7 @@ def wasted_steps(avg_steps: float = 7.2, ref_steps: float = 5.8, conversations: 
             "extra seconds per conversation": round(extra * seconds_per_step, 1)}
 
 
-# ------------------------------------------------------------------ 7 · Multi-turn evals
+# ------------------------------------------------------------------ 15 · Multi-turn evals
 def turn_checks(version: str = "v13") -> list[dict]:
     """Asha's four turns, each checked for what must still be there: the amount and date from turn 1, the dispute
     ID and the policy period from turn 2."""
@@ -188,7 +188,7 @@ def runs_needed(p: float = 0.93, margin: float = 0.03) -> int:
     return math.ceil(1.96 ** 2 * p * (1 - p) / margin ** 2)
 
 
-# ------------------------------------------------------------------ 8 · Multi-session evals
+# ------------------------------------------------------------------ 16 · Multi-session evals
 def rule_of_three(n: int) -> float:
     """0 failures in n runs: with 95 % confidence the true rate is below 3 / n."""
     return round(3 / n, 4)

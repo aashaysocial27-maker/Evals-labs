@@ -1,4 +1,4 @@
-"""Lab 6 · Trace: tracing (Evals 13), OpenTelemetry for LLMs (28), Langfuse (14), Opik (15)."""
+"""Lab 6 · Trace: tracing (Evals 21), OpenTelemetry for LLMs (22), Langfuse (23), Opik (24)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "06_trace"
@@ -23,7 +23,7 @@ what it takes to keep 14 million spans a day.
 from evallab import checks, trace
 # What: Load the course helpers: checks and tracing tools. Why: traces record every step of every reply, so problems can be found later.'''),
     md(f"""
-## Part A · One request, one story {concept_tag(13)}
+## Part A · One request, one story {concept_tag(21)}
 
 Every step is a **span**: a name, a start and an end, a parent, and attributes. Linked by one trace ID, they read as
 one story.
@@ -50,7 +50,7 @@ low judge score, plus 2 % of the rest at random: about 10 % of traces, 3.4 GB a 
 deliberately the bad ones, so their mean latency (5.6 s) is far above the truth (3.8 s). Weighting the random ones ×50
 brings the estimate back to 4.0 s.
 
-## Part B · An open standard {concept_tag(28)}
+## Part B · An open standard {concept_tag(22)}
 
 OpenTelemetry's **gen_ai** conventions name the attributes every tool expects: operation, model, token counts.
 """),
@@ -91,7 +91,7 @@ print(series({"model": 3, "intent": 40, "outcome": 4}), "vs with a user label:",
     md(f"""
 480 series is fine; 576 million is a broken monitoring bill. Per-customer detail belongs in traces.
 
-## Part C · Where the team looks at traces {concept_tag(14, 15)}
+## Part C · Where the team looks at traces {concept_tag(23, 24)}
 
 **Langfuse** and **Opik** are open-source platforms that store traces, attach scores to them and run experiments on
 datasets. ExampleBank self-hosts Langfuse as the system of record and trials Opik on a 10 % fan-out of the same

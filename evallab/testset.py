@@ -1,4 +1,4 @@
-"""Step 1 · Test set: error analysis (2), human labeling (26), golden datasets (1), synthetic test data (5).
+"""Step 1 · Test set: error analysis (1), human labeling (2), golden datasets (3), synthetic test data (4).
 
     from evallab import testset
     testset.wilson(31, 200)          # 15.5 % wrong refund time, 95 % interval 11.2 % to 21.2 %
@@ -17,7 +17,7 @@ from collections import Counter
 
 from . import world
 
-# ------------------------------------------------------------------ 2 · Error analysis
+# ------------------------------------------------------------------ 1 · Error analysis
 CODEBOOK = [
     {"code": "wrong refund time", "severity": 3, "reach a day": 1_900,
      "definition": "states a refund period the policy doesn't give", "example": "\"in 3 days\" (policy: 5 working days)"},
@@ -103,7 +103,7 @@ def priority_table(rows=None) -> list[dict]:
     out = []
     for c in CODEBOOK:
         share = sum(r["code"] == c["code"] for r in rnd) / len(rnd)
-        out.append({"failure": c["code"], "share": f"{share:.1%}", "severity (1-3)": c["severity"],
+        out.append({"failure": c["code"], "share": f"{share:.1%}", "severity (1, 3, 18)": c["severity"],
                     "reach a day": c["reach a day"], "priority": round(share * c["severity"] * c["reach a day"])})
     return sorted(out, key=lambda r: -r["priority"])
 
@@ -133,7 +133,7 @@ def group_notes(notes=None) -> list[dict]:
     return sorted(out, key=lambda r: [c["code"] for c in CODEBOOK].index(r["group"]))
 
 
-# ------------------------------------------------------------------ 26 · Human labeling
+# ------------------------------------------------------------------ 2 · Human labeling
 def kappa(po: float, pe: float) -> float:
     """Cohen's κ: agreement beyond chance. po = observed agreement, pe = agreement expected by chance."""
     return (po - pe) / (1 - pe)
@@ -193,7 +193,7 @@ def active_queue(n: int = 2_000, band: float = 0.1, seed: int = 5) -> dict:
             "Asha's draft p(pass)": 0.52, "Asha's draft sent?": abs(0.52 - 0.5) < band}
 
 
-# ------------------------------------------------------------------ 1 · Golden datasets
+# ------------------------------------------------------------------ 3 · Golden datasets
 STRATA = [  # (segment, share of live traffic W, pass rate p on the golden set, golden cases)
     ("disputes", 0.04, 0.94, 120), ("cards", 0.20, 0.90, 170), ("payments", 0.22, 0.88, 170),
     ("loans", 0.11, 0.85, 110), ("other", 0.43, 0.87, 230),
@@ -246,7 +246,7 @@ def contamination(golden=GOLDEN_SAMPLE, prompt_text: str = FEW_SHOT, n: int = 8,
     return out
 
 
-# ------------------------------------------------------------------ 5 · Synthetic test data
+# ------------------------------------------------------------------ 4 · Synthetic test data
 _INTENTS = ["duplicate debit", "refund status", "card blocked", "loan EMI", "autopay pause", "fee query",
             "UPI failed", "address change", "statement", "cheque bounce", "FD maturity", "KYC update"]
 _STYLES = ["formal English", "casual English", "Hinglish", "Hindi", "angry", "very short", "typos", "voice transcript",

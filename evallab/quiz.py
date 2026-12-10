@@ -176,7 +176,7 @@ QUIZ = {
         ("Quality drops and nobody deployed anything. Where do you look first?",
          ["Manifest hashes live and the canary (prompt drift, model drift)", "The golden set's size",
           "The A/B test's SRM", "The tracing bill"], "a",
-         "The incident playbook: restore the reviewed bundle, check the model alias (concepts 27 and 33)."),
+         "The incident playbook: restore the reviewed bundle, check the model alias (concepts 20 and 33)."),
     ],
 }
 

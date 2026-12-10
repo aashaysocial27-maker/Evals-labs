@@ -130,5 +130,5 @@
    **b) The judge cache: without it, CI judging costs ≈ 6.7× more**. 85 % of CI verdicts come from the cache when only some answers change.
 
 3. Quality drops and nobody deployed anything. Where do you look first?
-   **a) Manifest hashes live and the canary (prompt drift, model drift)**. The incident playbook: restore the reviewed bundle, check the model alias (concepts 27 and 33).
+   **a) Manifest hashes live and the canary (prompt drift, model drift)**. The incident playbook: restore the reviewed bundle, check the model alias (concepts 20 and 33).
 

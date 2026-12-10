@@ -1,4 +1,4 @@
-"""Lab 2 · Score: rubric scoring (Evals 21), LLM as a judge (4), pairwise comparison (20), judge calibration (18)."""
+"""Lab 2 · Score: rubric scoring (Evals 5), LLM as a judge (6), pairwise comparison (7), judge calibration (8)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "02_score"
@@ -20,7 +20,7 @@ rubric, uses a model to apply it, compares versions head to head, and checks the
     code('''from evallab import checks, score, world
 # What: Load the course helpers: checks, scoring tools and the bank's pretend world. Why: they let you score answers consistently.'''),
     md(f"""
-## Part A · A rubric with gates {concept_tag(21)}
+## Part A · A rubric with gates {concept_tag(5)}
 
 Four criteria, 0 to 2 each. **Facts** and **policy** are *gating*: they must score 2, because a wrong amount or a wrong
 refund period can't be made up for by a kind tone. The rest are weighted (weights learned from people's labels).
@@ -65,7 +65,7 @@ The best plain threshold agrees with people about 88 % of the time; gates plus l
 and never pass an answer with the wrong policy. And two criteria that always move together (tone and politeness,
 r ≈ 0.9) measure one thing twice: merge them.
 
-## Part B · A model applies the rubric {concept_tag(4)}
+## Part B · A model applies the rubric {concept_tag(6)}
 
 A judge model gets the question, the sources and the reply, and returns a score per criterion with its **reason
 first**, as a structured output. Offline it is the rubric's rules (and says so). With a Claude key in your Colab
@@ -89,11 +89,11 @@ print("expected score from the judge's probabilities for 0/1/2:", score.expected
 print(score.cache_rerun())
 # What: Print the effect of caching and re-running the judge. Why: judging costs money; reuse what you can.'''),
     md("""
-**0.939** for the jury. Reading the judge's probabilities gives a finer score (1.6) than its top choice (2). And a
+**0.939** for the jury. Reading the judge's probabilities gives a finer score (1.6) than its top choice (1). And a
 cache keyed by **(judge, version, rubric, input)** means re-judging the golden set after a prompt change only pays
 for the 120 answers that changed: 85 % come from the cache.
 
-## Part C · Which version is better? {concept_tag(20)}
+## Part C · Which version is better? {concept_tag(7)}
 
 Grading one answer alone is hard; choosing the better of two is easier and more consistent. Pairwise results feed
 ratings like **Elo** and **Bradley–Terry**.
@@ -114,7 +114,7 @@ average:
     code('''display(pd.DataFrame(score.position_bias()))
 # What: Show how much the judge favours the answer shown first. Why: swap the order and average to remove the bias.'''),
     md(f"""
-## Part D · Does the judge agree with people? {concept_tag(18)}
+## Part D · Does the judge agree with people? {concept_tag(8)}
 
 400 replies labelled by people (60 failing). How the judge did:
 """),

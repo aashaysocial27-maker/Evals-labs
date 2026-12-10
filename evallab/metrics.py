@@ -362,8 +362,8 @@ def scorecard(cases=CASES) -> list[dict]:
                      "ROUGE-L": rg["rougeL"], "BERTScore F1": bertscore(text, REFERENCE)["f1"],
                      "embedding sim": embedding_similarity(text, REFERENCE),
                      "correctness": answer_correctness(text)["score"], "rules pass": rule_checks(text)["pass"],
-                     "G-Eval (1-5)": g_eval(text)["score"], "jury: all pass": all(jury_vote(text)["votes"].values()),
-                     "DAG (0-5)": dag(text)["score"], "why": why})
+                     "G-Eval (1, 3, 4, 6, 18)": g_eval(text)["score"], "jury: all pass": all(jury_vote(text)["votes"].values()),
+                     "DAG (0, 1, 3, 4, 6, 18)": dag(text)["score"], "why": why})
     return rows
 
 
@@ -373,7 +373,7 @@ def separation(rows: list[dict] | None = None) -> list[dict]:
     rows = rows or scorecard()
     out = []
     for m in ("exact match", "BLEU", "ROUGE-L", "BERTScore F1", "embedding sim", "correctness", "rules pass",
-              "G-Eval (1-5)", "jury: all pass", "DAG (0-5)"):
+              "G-Eval (1, 3, 4, 6, 18)", "jury: all pass", "DAG (0, 1, 3, 4, 6, 18)"):
         vals = [(float(r[m]), r["people say"] == "right") for r in rows]
         marks = sorted({v for v, _ in vals}) + [math.inf]
         t = max(marks, key=lambda t: (sum((v >= t) == ok for v, ok in vals), -t))
@@ -391,11 +391,11 @@ COST = [  # (metric, family, cost per 1,000 replies in $, time per reply, needs 
     ("ROUGE", "lexical", 0.0, "< 1 ms", True, "paraphrases; one changed number or 'not'"),
     ("BERTScore", "semantic", 0.05, "~20 ms (GPU)", True, "numbers and negation"),
     ("Embedding similarity", "semantic", 0.02, "~10 ms", True, "numbers and negation"),
-    ("LLM judge (pointwise)", "LLM", 3.0, "~1 s", False, "its own biases: calibrate it (Lab 2)"),
-    ("Pairwise judge", "LLM", 6.0, "~1.5 s", False, "position bias: swap and ask twice (Lab 2)"),
-    ("G-Eval", "LLM", 5.0, "~2 s", False, "needs a clear criterion; still a judge"),
-    ("LLM jury (3 judges)", "LLM", 9.0, "~1 s in parallel", False, "costs 3x; slower to change"),
-    ("DAG evaluation", "LLM", 4.0, "~1-3 s", False, "only the questions you wrote"),
+    ("LLM judge (pointwise)", "LLM", 15.0, "~1 s", False, "its own biases: calibrate it (Lab 2)"),
+    ("Pairwise judge", "LLM", 7.0, "~1.5 s", False, "position bias: swap and ask twice (Lab 2)"),
+    ("G-Eval", "LLM", 19.0, "~2 s", False, "needs a clear criterion; still a judge"),
+    ("LLM jury (3 judges)", "LLM", 20.0, "~1 s in parallel", False, "costs 3x; slower to change"),
+    ("DAG evaluation", "LLM", 12.0, "~1-3 s", False, "only the questions you wrote"),
     ("Rule-based checks", "programmatic", 0.0, "< 1 ms", False, "anything not written as a pattern"),
     ("Answer correctness", "reference", 0.0, "< 1 ms (facts) to ~1 s (judge)", True, "facts not in the reference"),
     ("Human review", "human", 500.0, "~1 min", False, "scale: use it to calibrate, not to grade everything"),

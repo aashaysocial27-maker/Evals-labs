@@ -1,4 +1,4 @@
-"""Step 7 · Cost & speed: cost per request (16), P95 latency (17).
+"""Step 7 · Cost & speed: cost per request (25), P95 latency (26).
 
     from evallab import cost
     cost.reply_cost()                   # Asha's reply: 1.26 + 0.50 + 1.20 + 1.00 ≈ 4¢ (8.5¢ with no cache)
@@ -66,7 +66,7 @@ def daily_bill(replies: int = 1_000_000, dispute_share: float | None = None) -> 
             "$ a day": round(replies * cents / 100)}
 
 
-# ------------------------------------------------------------------ 17 · P95 latency
+# ------------------------------------------------------------------ 26 · P95 latency
 def fan_out(steps: int, each: float = 0.95) -> float:
     """Chance every one of `steps` sequential calls is under its own P95."""
     return round(each ** steps, 2)

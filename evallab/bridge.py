@@ -44,17 +44,17 @@ def eyeball(read: int = 10, failures_seen: int = 1, counted: int = 200, failures
 def journey() -> list[dict]:
     """Asha's "3 days" draft travels the whole loop: each lab catches it a different way."""
     return [
-        {"lab": 1, "step": "Test set", "what catches it": "a cluster of refund-timing notes (2) → labelled fails (26) → "
+        {"lab": 1, "step": "Test set", "what catches it": "a cluster of refund-timing notes (1) → labelled fails (2) → "
                                                           "GD-0412 in golden v7 (1)"},
-        {"lab": 2, "step": "Score", "what catches it": "the gating policy criterion (21) and a 3-judge jury (4) fail it"},
+        {"lab": 2, "step": "Score", "what catches it": "the gating policy criterion (5) and a 3-judge jury (4) fail it"},
         {"lab": 3, "step": "Grounding", "what catches it": "faithfulness 5 of 6 claims: no source says \"3 days\" (9)"},
-        {"lab": 4, "step": "Agents", "what catches it": "turn 4 of the conversation drops the amount and the period (7)"},
+        {"lab": 4, "step": "Agents", "what catches it": "turn 4 of the conversation drops the amount and the period (15)"},
         {"lab": 5, "step": "Run reliably", "what catches it": "CI blocks PR 4412 (6); on 3 Dec a console edit is caught "
-                                                              "by the manifest hash (27)"},
-        {"lab": 6, "step": "Trace", "what catches it": "the trace shows which prompt version and manifest answered (13)"},
+                                                              "by the manifest hash (20)"},
+        {"lab": 6, "step": "Trace", "what catches it": "the trace shows which prompt version and manifest answered (21)"},
         {"lab": 7, "step": "Cost & speed", "what catches it": "the fix must still cost ≈ 4¢ and answer within P95"},
-        {"lab": 8, "step": "Experiment", "what catches it": "the A/B test shows v13 resolves more disputes (11)"},
-        {"lab": 9, "step": "Monitor", "what catches it": "the dispute SPRT alarms (10); 40 autopay cases join the set (32)"},
+        {"lab": 8, "step": "Experiment", "what catches it": "the A/B test shows v13 resolves more disputes (27)"},
+        {"lab": 9, "step": "Monitor", "what catches it": "the dispute SPRT alarms (12); 40 autopay cases join the set (32)"},
     ]
 
 

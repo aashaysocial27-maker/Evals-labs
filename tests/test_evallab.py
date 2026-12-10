@@ -17,12 +17,12 @@ from evallab import (agenteval, bridge, capstone, checks, concepts, cost, experi
 def test_concepts_and_back_links():
     concepts.check()
     assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 45))
-    new_in_track = {2, 26, 20, 28, 14, 15, 11, 31}
+    new_in_track = {1, 2, 7, 22, 23, 24, 27, 30}
     for i in range(1, 34):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
-    box = concepts.back_box(4)
+    box = concepts.back_box(6)
     assert "From earlier tracks" in box and "colab.research.google.com" in box
-    assert concepts.back_box(2) == ""           # nothing earlier: no box, no re-teaching
+    assert concepts.back_box(1) == ""           # nothing earlier: no box, no re-teaching
 
 
 def test_back_links_point_only_at_earlier_tracks():
@@ -173,7 +173,7 @@ def test_judges_and_scorecard():
     assert metrics.jury_vote(metrics.CASES[4][1])["send to a person"]
     sep = {r["metric"]: r for r in metrics.separation()}
     assert sep["BLEU"]["right replies failed"] > 0 and sep["embedding sim"]["wrong replies passed"] > 0
-    assert sep["DAG (0-5)"]["agrees with people"] == "8/8"
+    assert sep["DAG (0, 1, 3, 4, 6, 18)"]["agrees with people"] == "8/8"
     assert metrics.safety_suite(1)["unsafe"] > metrics.safety_suite(2)["unsafe"] == 0
     names = [r["metric"] for r in metrics.choose("label", risk="low")]
     assert "Exact match" in names and "Safety suite" not in names

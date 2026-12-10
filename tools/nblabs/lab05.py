@@ -1,4 +1,4 @@
-"""Lab 5 · Run reliably: repeat runs (Evals 19), failure handling (3), regression evals in CI (6), prompt drift (27)."""
+"""Lab 5 · Run reliably: repeat runs (Evals 17), failure handling (18), regression evals in CI (19), prompt drift (20)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "05_run_reliably"
@@ -20,7 +20,7 @@ noise, outages and unreviewed edits, and turns the eval into a gate that blocks 
     code('''from evallab import checks, reliability as rl
 # What: Load the course helpers: checks and reliability tools. Why: an eval that gives different answers each run can't guide decisions.'''),
     md(f"""
-## Part A · The same eval, twice {concept_tag(19)}
+## Part A · The same eval, twice {concept_tag(17)}
 
 LLM answers vary from run to run. The pass rate over 800 cases wobbles because of **which cases** (fixed) and
 **which run** (shrinks with repeats): Var = σ²_cases / n + σ²_runs / (n · k).
@@ -36,7 +36,7 @@ Three runs cut the wobble from 1.41 to **1.22 points**; ten runs barely help mor
 themselves don't change. **pass^3** (all three runs pass: 0.73 at 90 %) measures reliability; **pass@3** (any passes:
 0.999) measures capability. For a bank, reliability is the number. And the 70 flaky cases go on a list to read.
 
-## Part B · When tools fail {concept_tag(3)}
+## Part B · When tools fail {concept_tag(18)}
 
 The nightly run makes about 8,640 calls; 0.5 % fail for transient reasons. Without retries, a clean run is
 practically impossible; with one retry you expect 0.2 errors.
@@ -57,7 +57,7 @@ with more than 2 % errors is invalid. Watch what a careless harness does during 
 During the outage the careful harness reports 40 % errors and calls the run **invalid**. The careless one reports
 **94 %**, better than a normal night. That's how "the eval passed" during an outage.
 
-## Part C · A gate on every change {concept_tag(6)}
+## Part C · A gate on every change {concept_tag(19)}
 
 PR 4412 changes the prompt. On the same 800 cases, 12 that passed on main now fail, and 2 that failed now pass. The
 other 786 didn't change, so they carry no information: test only the flips (**McNemar**).
@@ -94,7 +94,7 @@ display(pd.DataFrame(rl.ci_gate()))
 At a plain 5 %, four metrics would "fail". **Holm** keeps only the refund-period regression: the real one. The gate
 runs in two stages: a 200-case smoke test in about 2 minutes, then the full 800 paired with main.
 
-## Part D · Changes nobody reviewed {concept_tag(27)}
+## Part D · Changes nobody reviewed {concept_tag(20)}
 
 At 09:10 on 3 Dec someone edits the live system prompt in a console: "Reassure customers: refunds usually take 3
 days." CI never saw it. A **manifest hash** over everything that shapes the answer (prompt, tools, few-shots,

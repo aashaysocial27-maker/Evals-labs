@@ -1,12 +1,12 @@
 # Lab 9 · Monitor · a 10-minute guide for managers
 
-**Concepts covered:** 29 User feedback loops · 32 Data drift · 33 Model drift
+**Concepts covered:** 31 User feedback loops · 32 Data drift · 33 Model drift
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
 After release, customers change what they ask and providers change the model. On 3 Dec disputes went from 3 % to 21 % of questions (PSI 0.39, a major shift). A weekly canary caught a sudden model change at once, and a slow slide eight weeks in.
 
-## 1 · Feedback (3 min) · concept 29
+## 1 · Feedback (3 min) · concept 31
 Open **📡 9 · Monitor** and read the feedback loop: 500 thumbs-downs read a week become about 38 new golden cases.
 
 ## 2 · Question drift (3 min) · concept 32

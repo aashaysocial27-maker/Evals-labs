@@ -233,59 +233,59 @@ def build_ui():
 
         with gr.Tab("🧪 1 · Test set"):
             gr.HTML(header(1))
-            gr.Markdown(back(2, 26, 1, 5))
+            gr.Markdown(back(1, 2, 3, 4))
             with gr.Row():
-                tk = gr.Number(31, label="Failures found (2)", precision=0)
+                tk = gr.Number(31, label="Failures found (1)", precision=0)
                 tn = gr.Number(200, label="Random traces read", precision=0)
-                ts = gr.Slider(0.01, 0.30, 0.04, step=0.01, label="Disputes' share of live traffic (1)")
+                ts = gr.Slider(0.01, 0.30, 0.04, step=0.01, label="Disputes' share of live traffic (3)")
             tb = gr.Button("Count", variant="primary")
             ti = gr.Markdown()
             with gr.Row():
                 tst = gr.Dataframe(label="Pooling vs keeping weights", wrap=True)
                 tp = gr.Dataframe(label="Priority: share × severity × reach", wrap=True)
             with gr.Row():
-                tka = gr.Dataframe(label="κ with an error bar (26)")
-                tw = gr.Dataframe(label="Golden set, weighted by traffic (1)")
+                tka = gr.Dataframe(label="κ with an error bar (2)")
+                tw = gr.Dataframe(label="Golden set, weighted by traffic (3)")
             with gr.Row():
                 tc = gr.Dataframe(label="Contamination scan", wrap=True)
-                tsy = gr.Dataframe(label="Synthetic cases and coverage (5)", wrap=True)
+                tsy = gr.Dataframe(label="Synthetic cases and coverage (4)", wrap=True)
             tb.click(testset_view, [tk, tn, ts], [ti, tst, tp, tka, tw, tc, tsy])
 
         with gr.Tab("⚖️ 2 · Score"):
             gr.HTML(header(2))
-            gr.Markdown(back(21, 4, 20, 18))
+            gr.Markdown(back(5, 6, 7, 8))
             sa = gr.Textbox(world.DRAFT, label="Reply to score (try the final: change \"3 days\" to \"within 5 working days\")",
                             lines=3)
             with gr.Row():
-                sm = gr.Dropdown(judge_choices, value="offline", label="Judge (4)")
+                sm = gr.Dropdown(judge_choices, value="offline", label="Judge (6)")
                 sj = gr.Slider(0.6, 0.99, 0.85, step=0.01, label="One judge's accuracy")
-                sf = gr.Slider(0.05, 0.30, 0.14, step=0.01, label="Share the judge flags (18)")
+                sf = gr.Slider(0.05, 0.30, 0.14, step=0.01, label="Share the judge flags (8)")
             sb = gr.Button("Score", variant="primary")
             si = gr.Markdown()
             with gr.Row():
                 ssc = gr.Dataframe(label="Rubric v4 (21)")
                 sjy = gr.Dataframe(label="Jury")
             with gr.Row():
-                sbt = gr.Dataframe(label="Bradley–Terry from pairwise results (20)")
+                sbt = gr.Dataframe(label="Bradley–Terry from pairwise results (7)")
                 spb = gr.Dataframe(label="Position bias: judge both orders")
             with gr.Row():
-                srg = gr.Dataframe(label="Rogan–Gladen correction (18)")
+                srg = gr.Dataframe(label="Rogan–Gladen correction (8)")
                 stt = gr.Dataframe(label="Where to cut the judge's p(fail)")
             sb.click(score_view, [sa, sm, sj, sf, session], [si, ssc, sjy, sbt, spb, srg, stt])
 
         with gr.Tab("📎 3 · Grounding"):
             gr.HTML(header(3))
-            gr.Markdown(back(22, 23, 9, 10))
-            gc = gr.Textbox("\n".join(world.DRAFT_CLAIMS), label="Claims, one per line (9)", lines=6)
+            gr.Markdown(back(9, 10, 11, 12))
+            gc = gr.Textbox("\n".join(world.DRAFT_CLAIMS), label="Claims, one per line (11)", lines=6)
             with gr.Row():
                 gv = gr.Dropdown(judge_choices, value="offline", label="Claim verifier")
-                gr_ = gr.Slider(0.002, 0.012, 0.006, step=0.001, label="Live hallucination rate on disputes (10)")
+                gr_ = gr.Slider(0.002, 0.012, 0.006, step=0.001, label="Live hallucination rate on disputes (12)")
             gb = gr.Button("Check", variant="primary")
             gi = gr.Markdown()
             gcl = gr.Dataframe(label="Claim by claim", wrap=True)
             with gr.Row():
-                grl = gr.Dataframe(label="Relevance (22)", wrap=True)
-                gch = gr.Dataframe(label="Asha's top 5 chunks (23)", wrap=True)
+                grl = gr.Dataframe(label="Relevance (9)", wrap=True)
+                gch = gr.Dataframe(label="Asha's top 5 chunks (10)", wrap=True)
                 gm = gr.Dataframe(label="Ranking metrics")
             with gr.Row():
                 gs = gr.Dataframe(label="SPRT on the dispute stream")
@@ -294,41 +294,41 @@ def build_ui():
 
         with gr.Tab("🛠️ 4 · Agents"):
             gr.HTML(header(4))
-            gr.Markdown(back(24, 25, 7, 8))
+            gr.Markdown(back(13, 14, 15, 16))
             ap = gr.Textbox(", ".join(agenteval.ASHA_PATH), label="Trajectory: steps, comma-separated (try issue_refund)")
             with gr.Row():
-                aa = gr.Slider(0.90, 1.0, 0.96, step=0.002, label="Accuracy per tool call (24)")
+                aa = gr.Slider(0.90, 1.0, 0.96, step=0.002, label="Accuracy per tool call (13)")
                 ac = gr.Slider(1, 10, 4, step=1, label="Tool calls")
-                av = gr.Radio(["v12", "v13"], value="v12", label="Prompt version (7)")
+                av = gr.Radio(["v12", "v13"], value="v12", label="Prompt version (15)")
             ab = gr.Button("Grade", variant="primary")
             ai = gr.Markdown()
             with gr.Row():
-                at = gr.Dataframe(label="Your trajectory (25)")
+                at = gr.Dataframe(label="Your trajectory (14)")
                 att = gr.Dataframe(label="Trajectories compared", wrap=True)
             acl = gr.Dataframe(label="Asha's tool calls", wrap=True)
             atc = gr.Dataframe(label="Turn by turn", wrap=True)
             with gr.Row():
                 asi = gr.Dataframe(label="Simulated customers")
-                ase = gr.Dataframe(label="Sessions days apart (8)")
+                ase = gr.Dataframe(label="Sessions days apart (16)")
             ab.click(agents_view, [ap, aa, ac, av], [ai, at, att, acl, atc, asi, ase])
 
         with gr.Tab("🔁 5 · Run reliably"):
             gr.HTML(header(5))
-            gr.Markdown(back(19, 3, 6, 27))
+            gr.Markdown(back(17, 18, 19, 20))
             with gr.Row():
                 rb_ = gr.Number(12, label="Cases main ✓ PR ✗ (b)", precision=0)
                 rc = gr.Number(2, label="Cases main ✗ PR ✓ (c)", precision=0)
-                rk = gr.Slider(1, 10, 3, step=1, label="Runs per case (19)")
+                rk = gr.Slider(1, 10, 3, step=1, label="Runs per case (17)")
             with gr.Row():
-                ro = gr.Checkbox(False, label="Tool outage tonight (3)")
+                ro = gr.Checkbox(False, label="Tool outage tonight (18)")
                 rp = gr.Checkbox(False, label="Harness counts errors as passes")
-                re_ = gr.Checkbox(True, label="Someone edited the live prompt (27)")
+                re_ = gr.Checkbox(True, label="Someone edited the live prompt (20)")
             rbt = gr.Button("Run", variant="primary")
             ri = gr.Markdown()
             with gr.Row():
                 rsd = gr.Dataframe(label="Noise vs runs")
                 rh = gr.Dataframe(label="Four outcome states")
-            rho_ = gr.Dataframe(label="Nine checks, Holm-corrected (6)", wrap=True)
+            rho_ = gr.Dataframe(label="Nine checks, Holm-corrected (19)", wrap=True)
             with gr.Row():
                 rdr = gr.Dataframe(label="Manifest hash")
                 rca = gr.Dataframe(label="Canary size", wrap=True)
@@ -336,10 +336,10 @@ def build_ui():
 
         with gr.Tab("🔭 6 · Trace"):
             gr.HTML(header(6))
-            gr.Markdown(back(13, 28, 14, 15))
+            gr.Markdown(back(21, 22, 23, 24))
             with gr.Row():
-                xr = gr.Slider(0.0, 0.2, 0.02, step=0.01, label="Random share kept (13)")
-                xu = gr.Checkbox(False, label="Add a user ID label to metrics (28)")
+                xr = gr.Slider(0.0, 0.2, 0.02, step=0.01, label="Random share kept (21)")
+                xu = gr.Checkbox(False, label="Add a user ID label to metrics (22)")
             xb = gr.Button("Trace Asha's reply", variant="primary")
             xw = gr.HTML()
             with gr.Row():
@@ -348,17 +348,17 @@ def build_ui():
             with gr.Row():
                 xt = gr.Dataframe(label="Tail sampling")
                 xc = gr.Dataframe(label="Metric series")
-            xp = gr.Dataframe(label="Langfuse and Opik (14, 15)", wrap=True)
+            xp = gr.Dataframe(label="Langfuse and Opik (23, 24)", wrap=True)
             xcode = gr.Code(language="python", label="OpenTelemetry, Langfuse, Opik")
             xb.click(trace_view, [xr, xu], [xw, xbd, xg, xt, xc, xp, xcode])
 
         with gr.Tab("💰 7 · Cost & speed"):
             gr.HTML(header(7))
-            gr.Markdown(back(16, 17))
+            gr.Markdown(back(25, 26))
             with gr.Row():
-                ch = gr.Slider(0.0, 1.0, 1.0, step=0.05, label="Cache hit rate (16)")
+                ch = gr.Slider(0.0, 1.0, 1.0, step=0.05, label="Cache hit rate (25)")
                 cd = gr.Slider(0.01, 0.40, 0.03, step=0.01, label="Disputes' share of traffic")
-                cr = gr.Slider(0.3, 0.95, 0.7, step=0.01, label="Provider utilisation (17)")
+                cr = gr.Slider(0.3, 0.95, 0.7, step=0.01, label="Provider utilisation (26)")
             cb = gr.Button("Price it", variant="primary")
             ci = gr.Markdown()
             with gr.Row():
@@ -375,23 +375,23 @@ def build_ui():
 
         with gr.Tab("🧫 8 · Experiment"):
             gr.HTML(header(8))
-            gr.Markdown(back(11, 12, 30, 31))
+            gr.Markdown(back(27, 28, 29, 30))
             with gr.Row():
                 e1 = gr.Slider(0.5, 0.95, 0.74, step=0.01, label="Control resolution rate")
                 e2 = gr.Slider(0.5, 0.99, 0.78, step=0.01, label="Variant resolution rate")
                 er = gr.Slider(0.0, 0.9, 0.0, step=0.1, label="CUPED correlation ρ")
             with gr.Row():
                 el = gr.Slider(1, 20, 10, step=1, label="Looks at the result (peeking)")
-                ed = gr.Slider(2, 7, 3, step=1, label="Bandit days (31)")
+                ed = gr.Slider(2, 7, 3, step=1, label="Bandit days (30)")
             eb = gr.Button("Run", variant="primary")
             ei = gr.Markdown()
             with gr.Row():
                 esr = gr.Dataframe(label="Sample ratio check")
                 epk = gr.Dataframe(label="A/A tests with peeking")
             with gr.Row():
-                epa = gr.Dataframe(label="Models: quality, cost, speed (12)")
+                epa = gr.Dataframe(label="Models: quality, cost, speed (28)")
                 eni = gr.Dataframe(label="Non-inferiority")
-            eil = gr.Dataframe(label="Interleaving (30)")
+            eil = gr.Dataframe(label="Interleaving (29)")
             with gr.Row():
                 eda = gr.Dataframe(label="Bandit: traffic by day")
                 ebe = gr.Dataframe(label="Beliefs", wrap=True)
@@ -399,7 +399,7 @@ def build_ui():
 
         with gr.Tab("📡 9 · Monitor"):
             gr.HTML(header(9))
-            gr.Markdown(back(29, 32, 33))
+            gr.Markdown(back(31, 32, 33))
             with gr.Row():
                 md_ = gr.Slider(0.01, 0.40, 0.21, step=0.01, label="Disputes' share today (32)")
                 ms = gr.Slider(5, 50, 30, step=1, label="Model starts sliding in week (33)")
@@ -408,7 +408,7 @@ def build_ui():
             mi = gr.Markdown()
             with gr.Row():
                 mp = gr.Dataframe(label="PSI by intent")
-                mf = gr.Dataframe(label="Feedback (29)", wrap=True)
+                mf = gr.Dataframe(label="Feedback (31)", wrap=True)
                 mc = gr.Dataframe(label="Weighting the thumbs-down")
             mpl = gr.LinePlot(x="week", y="CUSUM", label="CUSUM (alarm above 4)")
             mb.click(monitor_view, [md_, ms, mz], [mi, mp, mf, mc, mpl])
@@ -436,8 +436,8 @@ def build_ui():
             gr.Markdown("Pick your levers. The release budget for v13 and the monthly plan run on your design.")
             dl = gr.CheckboxGroup(LEVERS, value=LEVERS, label="Levers on")
             with gr.Row():
-                dk = gr.Slider(1, 5, 3, step=1, label="Nightly runs per case (19)")
-                dls = gr.Slider(0.0, 0.05, 0.02, step=0.005, label="Share of replies judged live (10)")
+                dk = gr.Slider(1, 5, 3, step=1, label="Nightly runs per case (17)")
+                dls = gr.Slider(0.0, 0.05, 0.02, step=0.005, label="Share of replies judged live (12)")
                 dr = gr.Number(1_000_000, label="Replies a day", precision=0)
             ds = gr.Textbox("quality drops and nobody deployed", label="Incident symptom (playbook)")
             dbtn = gr.Button("Evaluate my design", variant="primary")

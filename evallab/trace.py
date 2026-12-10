@@ -1,4 +1,4 @@
-"""Step 6 · Trace: tracing (13), OpenTelemetry for LLMs (28), Langfuse (14), Opik (15).
+"""Step 6 · Trace: tracing (21), OpenTelemetry for LLMs (22), Langfuse (23), Opik (24).
 
     from evallab import trace
     spans = trace.asha_trace()          # Asha's reply as connected spans, with OpenTelemetry gen_ai attributes
@@ -90,7 +90,7 @@ def waterfall_html(spans=None, width: int = 620) -> str:
     return "<div>" + "".join(rows) + "</div>"
 
 
-# ------------------------------------------------------------------ 13 · Tracing at scale
+# ------------------------------------------------------------------ 21 · Tracing at scale
 def span_volume(spans_a_day: int = 14_000_000, peak_factor: float = 3.33, kb_per_span: float = 2.0,
                 keep: float = 0.12) -> dict:
     avg = spans_a_day / 86_400
@@ -125,7 +125,7 @@ def tail_sampling(traces: int = 20_000, random_share: float = 0.02, seed: int = 
             "mean latency, kept traces weighted (s)": round(corrected, 2)}
 
 
-# ------------------------------------------------------------------ 28 · OpenTelemetry for LLMs
+# ------------------------------------------------------------------ 22 · OpenTelemetry for LLMs
 def otel_json(spans=None) -> list[dict]:
     """The spans as an OpenTelemetry exporter would see them (trimmed): any OTel-aware tool can read this."""
     spans = spans or asha_trace()
@@ -154,7 +154,7 @@ def cardinality(labels: dict | None = None) -> dict:
             "ok": n <= 10_000}
 
 
-# ------------------------------------------------------------------ 14 · Langfuse · 15 · Opik
+# ------------------------------------------------------------------ 23 · Langfuse · 24 · Opik
 def langfuse_storage(traces_a_day: int = 100_000, observations_per_trace: int = 14, kb: float = 3.0,
                      compression: float = 6.0, days: int = 90) -> dict:
     obs = traces_a_day * observations_per_trace

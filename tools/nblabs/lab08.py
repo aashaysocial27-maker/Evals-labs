@@ -1,4 +1,4 @@
-"""Lab 8 · Experiment: A/B testing prompts (Evals 11), A/B testing models (12), interleaving (30), bandits (31)."""
+"""Lab 8 · Experiment: A/B testing prompts (Evals 27), A/B testing models (28), interleaving (29), bandits (30)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "08_experiment"
@@ -20,7 +20,7 @@ done properly, a cheaper model tested for "no worse", interleaving for rankers, 
     code('''from evallab import checks, experiment as ex
 # What: Load the course helpers: checks and experiment tools. Why: a live test on real customers is the final word on quality.'''),
     md(f"""
-## Part A · A/B testing a prompt {concept_tag(11)}
+## Part A · A/B testing a prompt {concept_tag(27)}
 
 Hash (experiment, user) to a number: the same customer always gets the same version, every visit.
 """),
@@ -63,7 +63,7 @@ The split is fine (p 0.37). v13 resolves **4 points** more (interval +1.2 to +6.
 p < 0.05 across 10 daily looks "finds" a winner in about **19 %** of A/A tests where nothing differs: fix the horizon
 (7 days) before starting.
 
-## Part B · A cheaper model {concept_tag(12)}
+## Part B · A cheaper model {concept_tag(28)}
 
 The clarifying-question step: is a small model good enough? Look at quality, cost and speed together:
 """),
@@ -77,7 +77,7 @@ Only models no other beats on all three are on the **frontier**. The small model
 to −0.2: the question isn't "is it better?" but "is it **no worse than 2 points**?". Yes: switch, and save about $400 a
 day. Before any customer sees it, a **shadow lane** sends a copy of traffic to the candidate (≈ $100 a day).
 
-## Part C · Interleaving {concept_tag(30)}
+## Part C · Interleaving {concept_tag(29)}
 
 For a change to the search ranker, show one list that mixes both rankers' results (team draft) and credit each click
 to the ranker that contributed it:
@@ -91,7 +91,7 @@ print(ex.interleave_vs_ab())
 Each customer compares both rankers on the same query, so the noise between customers disappears: 4,000 searches
 give a clear answer (B wins about 54 %, z ≈ 3) where an A/B test on click-through would need about ten times as many.
 
-## Part D · Bandits {concept_tag(31)}
+## Part D · Bandits {concept_tag(30)}
 
 Three wordings for the dispute-confirmation message. After day 1 (1,200 each), wording C is almost surely best:
 """),

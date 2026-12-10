@@ -1,4 +1,4 @@
-"""Lab 9 · Monitor: user feedback loops (Evals 29), data drift (32), model drift (33)."""
+"""Lab 9 · Monitor: user feedback loops (Evals 31), data drift (32), model drift (33)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "09_monitor"
@@ -21,7 +21,7 @@ alarm.
     code('''from evallab import checks, monitor
 # What: Load the course helpers: checks and monitoring tools. Why: quality must be watched every day after launch.'''),
     md(f"""
-## Part A · What customers tell you {concept_tag(29)}
+## Part A · What customers tell you {concept_tag(31)}
 
 Explicit feedback (thumbs, comments) and implicit (rephrasing within 60 s):
 """),
